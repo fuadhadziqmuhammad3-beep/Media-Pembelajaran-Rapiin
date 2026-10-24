@@ -66,6 +66,7 @@ func main() {
 		auth.POST("/register", handlers.Register)
 		auth.POST("/login", handlers.Login)
 		auth.GET("/me", middleware.AuthRequired(), handlers.Me)
+		auth.PUT("/password", middleware.AuthRequired(), handlers.GantiPassword)
 
 		api.POST("/algoritma/:nama/simulasi", middleware.AuthRequired(), handlers.SimulasiAlgoritma)
 
@@ -124,6 +125,7 @@ func main() {
 		admin.GET("/pengguna/:id", handlers.DetailPengguna)
 		admin.POST("/pengguna/:id/reset-progres", handlers.ResetProgresPengguna)
 		admin.PATCH("/pengguna/:id/status", handlers.UbahStatusPengguna)
+		admin.PUT("/pengguna/:id/password", handlers.ResetPasswordPengguna)
 	}
 
 	port := strings.TrimSpace(os.Getenv("PORT"))

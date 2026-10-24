@@ -73,7 +73,7 @@ func hitungPersen(selesai, total int) int {
 
 // Memuat ringkasan semua pengguna (atau yang cocok dengan kata cari).
 // Mengembalikan juga seluruh baris progres dan jumlah materi, dipakai oleh dashboard.
-func muatPengguna(cari string) ([]penggunaRingkas, []models.ProgresMateri, int, error) {
+func muatPenggunaHalaman(cari string, batas, offset int) ([]penggunaRingkas, []models.ProgresMateri, int, error) {
 	var jumlahMateri int64
 	if err := config.DB.Model(&models.Materi{}).Count(&jumlahMateri).Error; err != nil {
 		return nil, nil, 0, err
@@ -84,6 +84,11 @@ func muatPengguna(cari string) ([]penggunaRingkas, []models.ProgresMateri, int, 
 		pola := "%" + cari + "%"
 		q = q.Where("nama LIKE ? OR email LIKE ? OR username LIKE ?", pola, pola, pola)
 	}
+
+	if batas > 0 {
+		q = q.Limit(batas).Offset(offset)
+	}
+
 	var users []models.User
 	if err := q.Find(&users).Error; err != nil {
 		return nil, nil, 0, err
@@ -205,13 +210,25 @@ func DaftarPengguna(c *gin.Context) {
 	if r := []rune(cari); len(r) > 100 {
 		cari = string(r[:100])
 	}
+	halaman, perHalaman := bacaPaginasi(c.Query("halaman"), c.Query("per_halaman"))
 
-	pengguna, _, _, err := muatPengguna(cari)
+	total, err := hitungPengguna(cari)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "terjadi kesalahan pada server"})
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"total": len(pengguna), "data": pengguna})
+	pengguna, _, _, err := muatPenggunaHalaman(cari, perHalaman, (halaman-1)*perHalaman)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "terjadi kesalahan pada server"})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{
+		"total":         total,
+		"halaman":       halaman,
+		"per_halaman":   perHalaman,
+		"total_halaman": hitungTotalHalaman(total, perHalaman),
+		"data":          pengguna,
+	})
 }
 
 func DetailPengguna(c *gin.Context) {
