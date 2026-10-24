@@ -1,21 +1,18 @@
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+/* ==============================
+   1. PENGATURAN DASAR
+================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-    font-family: "Inter", Arial, sans-serif;
-    color: #64253e;
-    background: #ffa0b1;
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-
     --pink-background: #ffa0b1;
     --card-background: #fff0f3;
     --dark-plum: #643148;
     --primary-pink: #e94378;
     --button-pink: #ed7596;
     --input-background: #d9d9d9;
+    --text-color: #64253e;
 }
 
 * {
@@ -26,6 +23,9 @@ body {
     margin: 0;
     min-width: 320px;
     min-height: 100vh;
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--pink-background);
+    color: var(--text-color);
 }
 
 button,
@@ -37,6 +37,10 @@ button {
     cursor: pointer;
 }
 
+/* ==============================
+   2. LAYOUT UTAMA
+================================ */
+
 .auth-page {
     display: grid;
     grid-template-columns: 42.2% 57.8%;
@@ -45,7 +49,9 @@ button {
     background: var(--pink-background);
 }
 
-/* PANEL KIRI */
+/* ==============================
+   3. PANEL KIRI
+================================ */
 
 .intro-panel {
     position: relative;
@@ -54,7 +60,9 @@ button {
     justify-content: space-between;
     min-height: calc(100vh - 6px);
     overflow: hidden;
+
     color: white;
+
     background:
         radial-gradient(
             ellipse at 0% 100%,
@@ -103,8 +111,11 @@ button {
     align-items: center;
     justify-content: center;
     gap: 16px;
+
     min-height: 58px;
+
     border-top: 1px solid rgba(255, 255, 255, 0.3);
+
     color: #29101c;
     font-size: 15px;
     font-style: italic;
@@ -115,34 +126,49 @@ button {
     font-style: normal;
 }
 
-/* PANEL KANAN */
+/* ==============================
+   4. PANEL KANAN
+================================ */
 
 .form-panel {
     display: flex;
     align-items: center;
     justify-content: center;
+
     min-width: 0;
     padding: 40px 24px;
+
     background: var(--pink-background);
 }
+
+/* ==============================
+   5. KARTU LOGIN
+================================ */
 
 .auth-card {
     width: 100%;
     max-width: 328px;
+
     padding: 32px 22px 36px;
+
     border-radius: 24px;
     background: var(--card-background);
 }
 
-/* TAB MASUK DAN DAFTAR */
+/* ==============================
+   6. TAB MASUK DAN DAFTAR
+================================ */
 
 .auth-tabs {
     display: grid;
     grid-template-columns: 1fr 1fr;
+
     width: 100%;
     height: 46px;
+
     padding: 2px;
     margin-bottom: 53px;
+
     border-radius: 11px;
     background: #d0bec3;
 }
@@ -150,10 +176,13 @@ button {
 .tab-button {
     border: none;
     border-radius: 10px;
+
     color: #7d6c73;
     background: transparent;
+
     font-size: 11px;
     font-weight: 700;
+
     transition:
         background 0.2s ease,
         color 0.2s ease;
@@ -164,7 +193,9 @@ button {
     background: var(--primary-pink);
 }
 
-/* JUDUL FORM */
+/* ==============================
+   7. JUDUL FORM
+================================ */
 
 .auth-heading {
     margin-bottom: 24px;
@@ -172,44 +203,55 @@ button {
 
 .auth-heading h2 {
     margin: 0 0 8px;
+
+    color: #63243c;
+
     font-size: 23px;
     line-height: 1.25;
     letter-spacing: -0.6px;
     font-weight: 800;
-    color: #63243c;
 }
 
 .auth-heading p {
     margin: 0;
+
     color: #95818a;
+
     font-size: 9px;
     line-height: 1.5;
 }
 
-/* INPUT */
+/* ==============================
+   8. INPUT FORM
+================================ */
 
 .form-group {
     display: flex;
     flex-direction: column;
     gap: 3px;
+
     margin-bottom: 20px;
 }
 
 .form-group label {
+    color: #61253c;
     font-size: 13px;
     font-weight: 500;
-    color: #61253c;
 }
 
 .form-group input {
     width: 100%;
     height: 35px;
+
     padding: 0 12px;
+
     border: 1px solid transparent;
     border-radius: 11px;
     outline: none;
+
     color: #512137;
     background: var(--input-background);
+
     transition:
         border-color 0.2s ease,
         box-shadow 0.2s ease;
@@ -217,21 +259,30 @@ button {
 
 .form-group input:focus {
     border-color: var(--primary-pink);
-    box-shadow: 0 0 0 3px rgba(233, 67, 120, 0.12);
+
+    box-shadow:
+        0 0 0 3px rgba(233, 67, 120, 0.12);
 }
 
-/* TOMBOL */
+/* ==============================
+   9. TOMBOL MASUK / DAFTAR
+================================ */
 
 .submit-button {
     width: 100%;
     min-height: 42px;
+
     margin-top: 8px;
+
     border: none;
     border-radius: 10px;
+
     color: #71364c;
     background: var(--button-pink);
+
     font-size: 16px;
     font-weight: 700;
+
     transition:
         background 0.2s ease,
         transform 0.2s ease;
@@ -245,6 +296,10 @@ button {
     transform: scale(0.99);
 }
 
+/* ==============================
+   10. LUPA KATA SANDI
+================================ */
+
 .forgot-wrapper {
     display: flex;
     justify-content: center;
@@ -253,9 +308,12 @@ button {
 
 .forgot-link {
     padding: 0;
+
     border: none;
+
     color: #e94a7c;
     background: transparent;
+
     text-decoration: underline;
     font-size: 9px;
 }
@@ -264,10 +322,13 @@ button {
     color: #a72250;
 }
 
-/* PESAN VALIDASI */
+/* ==============================
+   11. PESAN VALIDASI
+================================ */
 
 .form-message {
     margin: 12px 0 0;
+
     font-size: 11px;
     line-height: 1.5;
     text-align: center;
@@ -289,11 +350,14 @@ button {
     color: #71364c;
 }
 
+/* Menyembunyikan elemen yang tidak diperlukan */
 .hidden {
     display: none !important;
 }
 
-/* RESPONSIVE */
+/* ==============================
+   12. RESPONSIVE MOBILE
+================================ */
 
 @media (max-width: 700px) {
     .auth-page {

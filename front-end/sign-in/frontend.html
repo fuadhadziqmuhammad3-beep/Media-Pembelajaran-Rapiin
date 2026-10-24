@@ -2,17 +2,131 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-        name="description"
-        content="Website interaktif untuk belajar algoritma sorting."
-    />
-    <title>Web Interaktif - Belajar Sorting</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Web Interaktif</title>
+    <link rel="stylesheet" href="sign-in.css">
 </head>
 <body>
-    <div id="app"></div>
+    <main class="auth-page">
 
-    <script type="module" src="/src/main.ts"></script>
+        <!-- Panel kiri -->
+        <section class="intro-panel">
+            <div class="intro-top-line"></div>
+
+            <div class="intro-content">
+                <h1>
+                    Belajar sorting<br>
+                    dengan website<br>
+                    interaktif.
+                </h1>
+
+                <p>
+                    Empat algoritma, animasi langkah demi langkah,
+                    kuis kode C, dan soal deret lepas
+                </p>
+            </div>
+
+            <footer class="intro-footer">
+                <span>Web Interaktif&nbsp; 2026</span>
+                <span class="copyright">©</span>
+            </footer>
+        </section>
+
+        <!-- Panel kanan -->
+        <section class="form-panel">
+            <div class="auth-card">
+
+                <div class="auth-tabs" role="tablist">
+                    <button
+                        type="button"
+                        class="tab-button active"
+                        id="login-tab"
+                        role="tab"
+                        aria-selected="true">
+                        Masuk
+                    </button>
+
+                    <button
+                        type="button"
+                        class="tab-button"
+                        id="register-tab"
+                        role="tab"
+                        aria-selected="false">
+                        Daftar
+                    </button>
+                </div>
+
+                <header class="auth-heading">
+                    <h2 id="form-title">Masuk ke Akunmu</h2>
+                    <p id="form-description">
+                        Progres belajarmu tersimpan di akun ini
+                    </p>
+                </header>
+
+                <form id="auth-form">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            autocomplete="email"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Kata Sandi</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            autocomplete="current-password"
+                            required
+                            minlength="8">
+                    </div>
+
+                    <div class="form-group hidden" id="confirm-group">
+                        <label for="confirm-password">
+                            Konfirmasi Kata Sandi
+                        </label>
+                        <input
+                            type="password"
+                            id="confirm-password"
+                            name="confirmPassword"
+                            autocomplete="new-password"
+                            minlength="8">
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="submit-button"
+                        id="submit-button">
+                        Masuk
+                    </button>
+
+                    <p
+                        class="form-message"
+                        id="form-message"
+                        role="status"
+                        aria-live="polite">
+                    </p>
+                </form>
+
+                <div class="forgot-wrapper" id="forgot-wrapper">
+                    <button
+                        type="button"
+                        class="forgot-link"
+                        id="forgot-password">
+                        Lupa kata sandi?
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module" src="./sign-in.ts"></script>
 </body>
 </html>
