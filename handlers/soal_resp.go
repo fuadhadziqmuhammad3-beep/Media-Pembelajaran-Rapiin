@@ -33,6 +33,7 @@ type soalAdminResp struct {
 	IDMateri   uint        `json:"id_materi"`
 	NomorUrut  int         `json:"nomor_urut"`
 	Pertanyaan string      `json:"pertanyaan"`
+	Gambar     *string     `json:"gambar"`
 	Pembahasan *string     `json:"pembahasan"`
 	BatasSalah int         `json:"batas_salah"`
 	KodeSoal   *string     `json:"kode_soal"`
@@ -72,6 +73,7 @@ func buatSoalAdminResp(s models.Soal) soalAdminResp {
 		IDMateri:   s.MateriID,
 		NomorUrut:  s.NomorUrut,
 		Pertanyaan: s.Pertanyaan,
+		Gambar:     urlGambarSoalPtr(s.Gambar),
 		Pembahasan: s.Pembahasan,
 		BatasSalah: s.BatasSalah,
 		KodeSoal:   s.KodeSoal,

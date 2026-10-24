@@ -22,6 +22,7 @@ type langkahInput struct {
 	Aksi string `json:"aksi"`
 	I    *int   `json:"i"`
 	J    *int   `json:"j"`
+	Sisi string `json:"sisi"`
 }
 
 type langkahResp struct {
@@ -34,6 +35,7 @@ type langkahResp struct {
 	Pasangan       *pasanganResp `json:"pasangan_sekarang"`
 	PointDidapat   int           `json:"point_didapat"`
 	SesiSelesai    bool          `json:"sesi_selesai"`
+	Merge          *mergeInfo    `json:"merge,omitempty"`
 }
 
 type simulasiInput struct {
@@ -177,8 +179,12 @@ func siapkanSoalSpesial(c *gin.Context, sesi models.SesiKuis, idSoal uint) (mode
 }
 
 func penjelasanSalah(aksi string, kiri, kanan int, harapan algoritma.Langkah) string {
-	if aksi == algoritma.AksiTukar && (kiri != harapan.I || kanan != harapan.J) {
-		return fmt.Sprintf("Belum tepat. Yang sedang dibandingkan adalah kotak ke-%d dan ke-%d, dan hanya dua kotak berdampingan itu yang boleh diproses sekarang. %s",
+	if aksi == algoritma.AksiTukar && harapan.Aksi == algoritma.AksiTukar && (kiri != harapan.I || kanan != harapan.J) {
+		if harapan.J == harapan.I+1 {
+			return fmt.Sprintf("Belum tepat. Yang sedang dibandingkan adalah kotak ke-%d dan ke-%d, dan hanya dua kotak berdampingan itu yang boleh diproses sekarang. %s",
+				harapan.I+1, harapan.J+1, harapan.Penjelasan)
+		}
+		return fmt.Sprintf("Belum tepat. Kotak yang harus ditukar sekarang adalah kotak ke-%d dan ke-%d. %s",
 			harapan.I+1, harapan.J+1, harapan.Penjelasan)
 	}
 	return "Belum tepat. " + harapan.Penjelasan
@@ -201,8 +207,13 @@ func LangkahSpesial(c *gin.Context) {
 		return
 	}
 	in.Aksi = strings.TrimSpace(in.Aksi)
-	if in.Aksi != algoritma.AksiTukar && in.Aksi != algoritma.AksiLewati {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "aksi harus 'tukar' atau 'lewati'"})
+	if in.Aksi != algoritma.AksiTukar && in.Aksi != algoritma.AksiLewati && in.Aksi != algoritma.AksiAmbil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "aksi harus 'tukar', 'lewati', atau 'ambil'"})
+		return
+	}
+	in.Sisi = strings.TrimSpace(in.Sisi)
+	if in.Aksi == algoritma.AksiAmbil && in.Sisi != algoritma.SisiKiri && in.Sisi != algoritma.SisiKanan {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "sisi harus 'kiri' atau 'kanan' untuk aksi ambil"})
 		return
 	}
 
@@ -264,8 +275,13 @@ func LangkahSpesial(c *gin.Context) {
 		harapan := langkah[k]
 
 		benar := in.Aksi == harapan.Aksi
-		if benar && in.Aksi == algoritma.AksiTukar {
-			benar = kiri == harapan.I && kanan == harapan.J
+		if benar {
+			switch in.Aksi {
+			case algoritma.AksiTukar:
+				benar = kiri == harapan.I && kanan == harapan.J
+			case algoritma.AksiAmbil:
+				benar = in.Sisi == harapan.Sisi
+			}
 		}
 
 		perubahan := map[string]interface{}{"waktu_jawab": time.Now()}
@@ -273,7 +289,7 @@ func LangkahSpesial(c *gin.Context) {
 		point := 0
 
 		if benar {
-			diterima = append(diterima, langkahTersimpan{Aksi: harapan.Aksi, I: harapan.I, J: harapan.J})
+			diterima = append(diterima, langkahTersimpan{Aksi: harapan.Aksi, I: harapan.I, J: harapan.J, Sisi: harapan.Sisi})
 			k++
 			teks, _ := json.Marshal(diterima)
 			perubahan["jawaban_teks"] = string(teks)
@@ -315,7 +331,12 @@ func LangkahSpesial(c *gin.Context) {
 		if k > 0 {
 			susunan = langkah[k-1].Susunan
 		}
+
 		var berikutnya *pasanganResp
+		if status == models.StatusJawabanBelum {
+			hasil.Merge = infoGabung(langkah, k)
+		}
+
 		if status == models.StatusJawabanBelum && k < len(langkah) {
 			berikutnya = &pasanganResp{I: langkah[k].I, J: langkah[k].J}
 		}
@@ -409,6 +430,9 @@ func PetunjukSpesial(c *gin.Context) {
 			"penjelasan":      harapan.Penjelasan,
 			"jumlah_petunjuk": j.JumlahPetunjuk,
 			"poin_sekarang":   poinSpesial(j.JumlahPetunjuk),
+		}
+		if harapan.Sisi != "" {
+			hasil["sisi"] = harapan.Sisi
 		}
 		return nil
 	})

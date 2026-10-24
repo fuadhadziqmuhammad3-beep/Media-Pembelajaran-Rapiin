@@ -221,6 +221,7 @@ func HapusSoal(c *gin.Context) {
 		return tx.Delete(&models.Soal{}, soal.ID).Error
 	})
 	if err != nil {
+		hapusFileGambarSoal(soal.Gambar)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "gagal menghapus soal"})
 		return
 	}

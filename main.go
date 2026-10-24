@@ -116,6 +116,8 @@ func main() {
 		admin.GET("/soal/:id", handlers.DetailSoal)
 		admin.PUT("/soal/:id", handlers.UbahSoal)
 		admin.DELETE("/soal/:id", handlers.HapusSoal)
+		admin.POST("/soal/:id/gambar", handlers.UnggahGambarSoal)
+		admin.DELETE("/soal/:id/gambar", handlers.HapusGambarSoal)
 
 		admin.GET("/dashboard", handlers.DashboardAdmin)
 		admin.GET("/pengguna", handlers.DaftarPengguna)

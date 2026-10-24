@@ -28,6 +28,7 @@ type langkahTersimpan struct {
 	Aksi string `json:"aksi"`
 	I    int    `json:"i"`
 	J    int    `json:"j"`
+	Sisi string `json:"sisi,omitempty"`
 }
 
 type spesialInfo struct {
@@ -41,6 +42,7 @@ type spesialInfo struct {
 	PasanganSekarang *pasanganResp `json:"pasangan_sekarang"`
 	JumlahPetunjuk   int           `json:"jumlah_petunjuk"`
 	PoinSekarang     int           `json:"poin_sekarang"`
+	Merge            *mergeInfo    `json:"merge,omitempty"`
 }
 
 type soalUserResp struct {
@@ -48,6 +50,7 @@ type soalUserResp struct {
 	IDSoal          uint         `json:"id_soal"`
 	TipeSoal        string       `json:"tipe_soal"`
 	Pertanyaan      string       `json:"pertanyaan"`
+	Gambar          *string      `json:"gambar"`
 	KodeSoal        *string      `json:"kode_soal"`
 	JumlahKosong    int          `json:"jumlah_kosong"`
 	Status          string       `json:"status"`
@@ -202,6 +205,7 @@ func buatSpesialInfo(j models.JawabanUser, namaAlgo string) *spesialInfo {
 	// Hanya pasangan yang dibandingkan yang dikirim, tanpa keputusannya (tukar atau lewati)
 	if j.Status == models.StatusJawabanBelum && k < len(langkah) {
 		info.PasanganSekarang = &pasanganResp{I: langkah[k].I, J: langkah[k].J}
+		info.Merge = infoGabung(langkah, k)
 	}
 	return info
 }
@@ -232,6 +236,7 @@ func muatSesiResp(sesi models.SesiKuis) (sesiResp, error) {
 			IDSoal:          j.SoalID,
 			TipeSoal:        models.TipeFillBlank,
 			Pertanyaan:      j.Soal.Pertanyaan,
+			Gambar:          urlGambarSoalPtr(j.Soal.Gambar),
 			KodeSoal:        j.Soal.KodeSoal,
 			JumlahKosong:    jumlahKosong(j.Soal.KodeSoal),
 			Status:          j.Status,

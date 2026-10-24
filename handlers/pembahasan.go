@@ -31,6 +31,7 @@ type pembahasanSoalResp struct {
 	JudulMateri string             `json:"judul_materi"`
 	TipeSoal    string             `json:"tipe_soal"`
 	Pertanyaan  string             `json:"pertanyaan"`
+	Gambar      *string            `json:"gambar"`
 	KodeSoal    *string            `json:"kode_soal"`
 	Status      string             `json:"status"`
 	JumlahSalah int                `json:"jumlah_salah"`
@@ -103,6 +104,8 @@ func kirimPembahasan(c *gin.Context, sesi models.SesiKuis) {
 			JudulMateri: j.Soal.Materi.Judul,
 			TipeSoal:    models.TipeFillBlank,
 			Pertanyaan:  j.Soal.Pertanyaan,
+			Gambar:      urlGambarSoalPtr(j.Soal.Gambar),
+			
 			KodeSoal:    j.Soal.KodeSoal,
 			Status:      j.Status,
 			JumlahSalah: j.JumlahSalah,

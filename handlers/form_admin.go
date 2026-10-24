@@ -275,12 +275,23 @@ func HapusForm(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "terjadi kesalahan pada server"})
 		return
 	}
+
 	if terjawab > 0 {
 		c.JSON(http.StatusConflict, gin.H{"error": "soal di form ini sudah pernah dijawab user sehingga form tidak bisa dihapus"})
 		return
 	}
 
-	err := config.DB.Transaction(func(tx *gorm.DB) error {
+	// Catat nama file gambar soal sebelum barisnya terhapus
+	var gambarSoal []string
+	err := config.DB.Model(&models.Soal{}).
+		Where("id_form = ? AND gambar IS NOT NULL AND gambar <> ''", id).
+		Pluck("gambar", &gambarSoal).Error
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "terjadi kesalahan pada server"})
+		return
+	}
+
+	err = config.DB.Transaction(func(tx *gorm.DB) error {
 		sub := tx.Model(&models.Soal{}).Select("id_soal").Where("id_form = ?", id)
 		if err := tx.Where("id_soal IN (?)", sub).Delete(&models.KunciJawaban{}).Error; err != nil {
 			return err
@@ -293,6 +304,9 @@ func HapusForm(c *gin.Context) {
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "gagal menghapus form"})
 		return
+	}
+	for i := range gambarSoal {
+		hapusFileGambarSoal(&gambarSoal[i])
 	}
 	c.JSON(http.StatusOK, gin.H{"pesan": "form dihapus"})
 }
