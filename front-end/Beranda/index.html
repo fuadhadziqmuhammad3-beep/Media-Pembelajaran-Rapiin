@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Beranda - Algoritma Pengurutan</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Icon Navigation Sidebar (Sisi Kiri) -->
+    <aside class="icon-sidebar">
+      <div class="logo">Logo</div>
+      <nav class="nav-icons">
+        <button class="icon-btn active" title="Beranda"><i data-lucide="home"></i></button>
+        <button class="icon-btn" title="Statistik"><i data-lucide="bar-chart-2"></i></button>
+        <button class="icon-btn" title="Evaluasi"><i data-lucide="trophy"></i></button>
+        <button class="icon-btn" title="Materi"><i data-lucide="book-open"></i></button>
+      </nav>
+      <button class="icon-btn logout-btn" title="Keluar"><i data-lucide="log-out"></i></button>
+    </aside>
+
+    <!-- Sub Navigation Sidebar -->
+    <aside class="sub-sidebar">
+      <!-- Profile Header -->
+      <div class="profile-section">
+        <div class="avatar"></div>
+        <span class="user-name-label">nama</span>
+      </div>
+
+      <!-- Menu Section -->
+      <div class="menu-group">
+        <div class="menu-title">Menu</div>
+        <ul class="menu-list">
+          <li class="menu-item active"><i data-lucide="home"></i> Beranda</li>
+          <li class="menu-item"><i data-lucide="trophy"></i> Evaluasi</li>
+          <li class="menu-item"><i data-lucide="file-text"></i> Pembahasan</li>
+        </ul>
+      </div>
+
+      <!-- Materi Section -->
+      <div class="menu-group">
+        <div class="menu-title">Materi</div>
+        <ul class="menu-list">
+          <li class="menu-item"><i data-lucide="bar-chart-2"></i> Bubble Sort</li>
+          <li class="menu-item"><i data-lucide="crosshair"></i> Selection Sort</li>
+          <li class="menu-item"><i data-lucide="git-merge"></i> Merge Sort</li>
+          <li class="menu-item"><i data-lucide="zap"></i> Quick Sort</li>
+        </ul>
+      </div>
+
+      <!-- Tree View List -->
+      <div class="tree-menu">
+        <!-- Bubble Sort Tree -->
+        <div class="tree-group">
+          <div class="tree-header"><i data-lucide="folder"></i> Bubble Sort</div>
+          <div class="tree-children">
+            <div class="tree-item"><i data-lucide="help-circle"></i> Kuis</div>
+            <div class="tree-item"><i data-lucide="plus"></i> Soal Spesial</div>
+          </div>
+        </div>
+
+        <!-- Selection Sort Tree -->
+        <div class="tree-group">
+          <div class="tree-header"><i data-lucide="folder"></i> Selection Sort</div>
+          <div class="tree-children">
+            <div class="tree-item"><i data-lucide="help-circle"></i> Kuis</div>
+            <div class="tree-item"><i data-lucide="plus"></i> Soal Spesial</div>
+          </div>
+        </div>
+
+        <!-- Merge Sort Tree -->
+        <div class="tree-group">
+          <div class="tree-header"><i data-lucide="folder"></i> Merge Sort</div>
+          <div class="tree-children">
+            <div class="tree-item"><i data-lucide="help-circle"></i> Kuis</div>
+            <div class="tree-item"><i data-lucide="plus"></i> Soal Spesial</div>
+          </div>
+        </div>
+
+        <!-- Quick Sort Tree -->
+        <div class="tree-group">
+          <div class="tree-header"><i data-lucide="folder"></i> Quick Sort</div>
+          <div class="tree-children">
+            <div class="tree-item"><i data-lucide="help-circle"></i> Kuis</div>
+            <div class="tree-item"><i data-lucide="plus"></i> Soal Spesial</div>
+          </div>
+        </div>
+
+        <div class="tree-header"><i data-lucide="star"></i> Evaluasi Akhir</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Header / Banner Welcome -->
+      <header class="welcome-banner">
+        <h1>Selamat datang, (nama user)</h1>
+        <p>Mari mempelajari algoritma pengurutan data secara interaktif.</p>
+      </header>
+
+      <!-- Dashboard Cards (Progres & Animasi) -->
+      <section class="top-cards">
+        <div class="card progress-card">
+          <span class="card-subtitle">Progres Belajar</span>
+          <div class="percentage">100%</div>
+          <span class="badge">16 dari 16 tahap selesai</span>
+          <a href="#" class="link-btn">Lihat pembahasan &rarr;</a>
+        </div>
+        <div class="card animation-card">
+          <h2>Animasi</h2>
+        </div>
+      </section>
+
+      <!-- Materi Section -->
+      <section class="materi-section">
+        <div class="materi-header">
+          <h2>Materi</h2>
+          <div class="materi-controls">
+            <div class="filter-tabs">
+              <button class="tab-btn active" data-filter="semua">Semua</button>
+              <button class="tab-btn" data-filter="berjalan">Berjalan</button>
+              <button class="tab-btn" data-filter="selesai">Selesai</button>
+            </div>
+            <div class="search-box">
+              <i data-lucide="search"></i>
+              <input type="text" id="searchInput" placeholder="Cari Algoritma">
+            </div>
+          </div>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="cards-grid" id="materiGrid">
+          <!-- Card Item 1 -->
+          <div class="materi-card">
+            <div class="color-dots">
+              <span class="dot pink-light"></span>
+              <span class="dot pink-light"></span>
+              <span class="dot pink-light"></span>
+              <span class="dot pink-dark"></span>
+              <span class="dot green"></span>
+            </div>
+            <h3>Bubble Sort</h3>
+            <div class="progress-bar-container">
+              <div class="bar-segment active"></div>
+              <div class="bar-segment active"></div>
+              <div class="bar-segment active"></div>
+              <div class="bar-segment active"></div>
+            </div>
+            <p class="card-info">4 dari 4 materi selesai</p>
+          </div>
+
+          <!-- Card Item 2 -->
+          <div class="materi-card">
+            <div class="color-dots">
+              <span class="dot green"></span>
+              <span class="dot green"></span>
+              <span class="dot pink-light"></span>
+              <span class="dot pink-dark"></span>
+              <span class="dot pink-dark"></span>
+            </div>
+            <h3>Bubble Sort</h3>
+            <div class="progress-bar-container">
+              <div class="bar-segment active"></div>
+              <div class="bar-segment active"></div>
+              <div class="bar-segment active"></div>
+              <div class="bar-segment active"></div>
+            </div>
+            <p class="card-info">4 dari 4 materi selesai</p>
+          </div>
+
+          <!-- Card Item 3 -->
+          <div class="materi-card">
+            <div class="color-dots">
+              <span class="dot green"></span>
+              <span class="dot pink-light"></span>
+              <span class="dot pink-dark"></span>
+              <span class="dot pink-dark"></span>
+              <span class="dot green"></span>
+            </div>
+            <h3>Bubble Sort</h3>
+            <div class="progress-bar-container">
+              <div class="bar-segment active"></div>
+              <div class="bar-segment active"></div>
+              <div class="bar-segment active"></div>
+              <div class="bar-segment active"></div>
+            </div>
+            <p class="card-info">4 dari 4 materi selesai</p>
+          </div>
+
+          <!-- Card Item 4 -->
+          <div class="materi-card">
+            <div class="color-dots">
+              <span class="dot pink-light"></span>
+              <span class="dot green"></span>
+              <span class="dot pink-dark"></span>
+              <span class="dot pink-light"></span>
+            </div>
+            <h3>Bubble Sort</h3>
+            <div class="progress-bar-container">
+              <div class="bar-segment active"></div>
+              <div class="bar-segment active"></div>
+              <div class="bar-segment active"></div>
+              <div class="bar-segment active"></div>
+            </div>
+            <p class="card-info">4 dari 4 materi selesai</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Evaluasi Akhir Banner -->
+      <section class="evaluasi-card">
+        <div class="evaluasi-info">
+          <h3>Evaluasi akhir</h3>
+          <p>Semua materi selesai. Saatnya menguji pemahamanmu.</p>
+        </div>
+        <button class="btn-evaluasi">Mulai Evaluasi</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="dist/app.js"></script>
+</body>
+</html>
