@@ -1,418 +1,169 @@
-
-/* ==============================
-   1. PENGATURAN DASAR
-================================ */
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
-:root {
-    --pink-background: #ffa0b1;
-    --card-background: #fff0f3;
-    --dark-plum: #643148;
-    --primary-pink: #e94378;
-    --button-pink: #ed7596;
-    --input-background: #d9d9d9;
-    --text-color: #64253e;
-}
-
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
 body {
-    margin: 0;
-    min-width: 320px;
+    display: flex;
     min-height: 100vh;
-    font-family: 'Inter', Arial, sans-serif;
-    background: var(--pink-background);
-    color: var(--text-color);
+    background-color: #ff9ebb; /* Warna background pink kanan */
 }
 
-button,
-input {
-    font: inherit;
-}
-
-button {
-    cursor: pointer;
-}
-
-/* ==============================
-   2. LAYOUT UTAMA
-================================ */
-
-.auth-page {
-    display: grid;
-    grid-template-columns: 42.2% 57.8%;
+.container {
+    display: flex;
+    width: 100%;
     min-height: 100vh;
-    padding: 3px 7px;
-    background: var(--pink-background);
 }
 
-/* ==============================
-   3. PANEL KIRI
-================================ */
-
-.intro-panel {
-    position: relative;
+/* Panel Kiri */
+.left-panel {
+    flex: 1;
+    background: linear-gradient(135deg, #4d1e34 0%, #732240 100%);
+    color: white;
+    padding: 60px 50px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: calc(100vh - 6px);
-    overflow: hidden;
-
-    color: white;
-
-    background:
-        radial-gradient(
-            ellipse at 0% 100%,
-            rgba(181, 39, 82, 0.65),
-            transparent 45%
-        ),
-        linear-gradient(
-            115deg,
-            #633149 0%,
-            #663047 65%,
-            #513148 100%
-        );
 }
 
-.intro-top-line {
-    width: 100%;
-    height: 55px;
-    flex-shrink: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+.left-content {
+    margin-top: auto;
+    margin-bottom: auto;
+    max-width: 420px;
 }
 
-.intro-content {
-    width: 100%;
-    padding: 0 17.5%;
-    margin-top: -12px;
-}
-
-.intro-content h1 {
-    margin: 0 0 13px;
-    font-size: 23px;
-    line-height: 1.25;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-}
-
-.intro-content p {
-    max-width: 290px;
-    margin: 0;
-    color: #24131c;
-    font-size: 10px;
-    line-height: 1.35;
-}
-
-.intro-footer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-
-    min-height: 58px;
-
-    border-top: 1px solid rgba(255, 255, 255, 0.3);
-
-    color: #29101c;
-    font-size: 15px;
-    font-style: italic;
-}
-
-.copyright {
-    font-size: 17px;
-    font-style: normal;
-}
-
-/* ==============================
-   4. PANEL KANAN
-================================ */
-
-.form-panel {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    min-width: 0;
-    padding: 40px 24px;
-
-    background: var(--pink-background);
-}
-
-/* ==============================
-   5. KARTU LOGIN
-================================ */
-
-.auth-card {
-    width: 100%;
-    max-width: 328px;
-
-    padding: 32px 22px 36px;
-
-    border-radius: 24px;
-    background: var(--card-background);
-}
-
-/* ==============================
-   6. TAB MASUK DAN DAFTAR
-================================ */
-
-.auth-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-
-    width: 100%;
-    height: 46px;
-
-    padding: 2px;
-    margin-bottom: 53px;
-
-    border-radius: 11px;
-    background: #d0bec3;
-}
-
-.tab-button {
-    border: none;
-    border-radius: 10px;
-
-    color: #7d6c73;
-    background: transparent;
-
-    font-size: 11px;
+.left-content h1 {
+    font-size: 2.2rem;
     font-weight: 700;
-
-    transition:
-        background 0.2s ease,
-        color 0.2s ease;
-}
-
-.tab-button.active {
-    color: white;
-    background: var(--primary-pink);
-}
-
-/* ==============================
-   7. JUDUL FORM
-================================ */
-
-.auth-heading {
-    margin-bottom: 24px;
-}
-
-.auth-heading h2 {
-    margin: 0 0 8px;
-
-    color: #63243c;
-
-    font-size: 23px;
     line-height: 1.25;
-    letter-spacing: -0.6px;
-    font-weight: 800;
-}
-
-.auth-heading p {
-    margin: 0;
-
-    color: #95818a;
-
-    font-size: 9px;
-    line-height: 1.5;
-}
-
-/* ==============================
-   8. INPUT FORM
-================================ */
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-
     margin-bottom: 20px;
 }
 
-.form-group label {
-    color: #61253c;
-    font-size: 13px;
-    font-weight: 500;
+.left-content p {
+    font-size: 0.95rem;
+    color: #cca3b5;
+    line-height: 1.5;
 }
 
-.form-group input {
-    width: 100%;
-    height: 35px;
-
-    padding: 0 12px;
-
-    border: 1px solid transparent;
-    border-radius: 11px;
-    outline: none;
-
-    color: #512137;
-    background: var(--input-background);
-
-    transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
+.footer-text {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: #d19bb3;
 }
 
-.form-group input:focus {
-    border-color: var(--primary-pink);
-
-    box-shadow:
-        0 0 0 3px rgba(233, 67, 120, 0.12);
-}
-
-/* ==============================
-   9. TOMBOL MASUK / DAFTAR
-================================ */
-
-.submit-button {
-    width: 100%;
-    min-height: 42px;
-
-    margin-top: 8px;
-
-    border: none;
-    border-radius: 10px;
-
-    color: #71364c;
-    background: var(--button-pink);
-
-    font-size: 16px;
-    font-weight: 700;
-
-    transition:
-        background 0.2s ease,
-        transform 0.2s ease;
-}
-
-.submit-button:hover {
-    background: #e9658b;
-}
-
-.submit-button:active {
-    transform: scale(0.99);
-}
-
-/* ==============================
-   10. LUPA KATA SANDI
-================================ */
-
-.forgot-wrapper {
+/* Panel Kanan */
+.right-panel {
+    flex: 1;
     display: flex;
+    align-items: center;
     justify-content: center;
-    margin-top: 9px;
+    padding: 20px;
+}
+
+/* Card Sign In */
+.card {
+    background-color: #fff0f3;
+    width: 100%;
+    max-width: 400px;
+    padding: 36px 30px;
+    border-radius: 28px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* Toggle Switcher */
+.toggle-buttons {
+    display: flex;
+    background-color: #d8c8cc;
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 30px;
+}
+
+.toggle-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: #66555b;
+}
+
+.toggle-btn.active {
+    background-color: #e6537c;
+    color: white;
+}
+
+.card-title {
+    font-size: 1.8rem;
+    color: #3b1c26;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.card-subtitle {
+    font-size: 0.85rem;
+    color: #8a7079;
+    margin-bottom: 24px;
+}
+
+/* Form Styling */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 700;
+    color: #3b1c26;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background-color: #d8dedd;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.form-control:focus {
+    background-color: #ffffff;
+    border-color: #e6537c;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    background-color: #eb7b9b;
+    color: #3b1c26;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #e6537c;
+    color: white;
 }
 
 .forgot-link {
-    padding: 0;
-
-    border: none;
-
-    color: #e94a7c;
-    background: transparent;
-
-    text-decoration: underline;
-    font-size: 9px;
-}
-
-.forgot-link:hover {
-    color: #a72250;
-}
-
-/* ==============================
-   11. PESAN VALIDASI
-================================ */
-
-.form-message {
-    margin: 12px 0 0;
-
-    font-size: 11px;
-    line-height: 1.5;
+    display: block;
     text-align: center;
-}
-
-.form-message:empty {
-    display: none;
-}
-
-.form-message.error {
-    color: #b42345;
-}
-
-.form-message.success {
-    color: #287548;
-}
-
-.form-message.info {
-    color: #71364c;
-}
-
-/* Menyembunyikan elemen yang tidak diperlukan */
-.hidden {
-    display: none !important;
-}
-
-/* ==============================
-   12. RESPONSIVE MOBILE
-================================ */
-
-@media (max-width: 700px) {
-    .auth-page {
-        grid-template-columns: 1fr;
-        padding: 0;
-    }
-
-    .intro-panel {
-        min-height: auto;
-    }
-
-    .intro-top-line {
-        height: 20px;
-    }
-
-    .intro-content {
-        padding: 32px 28px;
-        margin: 0;
-    }
-
-    .intro-content h1 {
-        font-size: 25px;
-    }
-
-    .intro-content p {
-        max-width: 320px;
-        font-size: 12px;
-    }
-
-    .intro-footer {
-        min-height: 45px;
-        font-size: 13px;
-    }
-
-    .form-panel {
-        min-height: 540px;
-        padding: 32px 20px;
-    }
-
-    .auth-card {
-        max-width: 380px;
-        padding: 30px 24px;
-    }
-
-    .auth-tabs {
-        margin-bottom: 40px;
-    }
-}
-
-@media (max-width: 380px) {
-    .auth-heading h2 {
-        font-size: 21px;
-    }
-
-    .auth-card {
-        padding: 26px 18px;
-    }
+    margin-top: 18px;
+    color: #e6537c;
+    font-size: 0.85rem;
+    text-decoration: underline;
+    cursor: pointer;
 }
