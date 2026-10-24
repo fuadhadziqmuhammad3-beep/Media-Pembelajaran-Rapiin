@@ -1,91 +1,51 @@
-// Menginisialisasi Icon Lucide
-declare const lucide: any;
-
-interface AlgoritmaItem {
-  id: string;
-  nama: string;
-  status: 'berjalan' | 'selesai';
-  selesai: number;
-  total: number;
+interface UserProgress {
+  name: string;
+  completedSteps: number;
+  totalSteps: number;
 }
 
-class DashboardApp {
-  private materiItems: AlgoritmaItem[] = [
-    { id: '1', nama: 'Bubble Sort', status: 'selesai', selesai: 4, total: 4 },
-    { id: '2', nama: 'Bubble Sort', status: 'selesai', selesai: 4, total: 4 },
-    { id: '3', nama: 'Bubble Sort', status: 'selesai', selesai: 4, total: 4 },
-    { id: '4', nama: 'Bubble Sort', status: 'selesai', selesai: 4, total: 4 }
-  ];
+class Dashboard {
+  private userData: UserProgress;
 
-  constructor() {
+  constructor(data: UserProgress) {
+    this.userData = data;
     this.init();
   }
 
   private init(): void {
-    document.addEventListener('DOMContentLoaded', () => {
-      // Load Lucide Icons
-      if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-      }
-
-      this.setupFilterTabs();
-      this.setupSearch();
-      this.setupInteractions();
-    });
+    this.renderUser();
+    this.renderProgress();
   }
 
-  // Mengatur event listener tab filter (Semua, Berjalan, Selesai)
-  private setupFilterTabs(): void {
-    const tabs = document.querySelectorAll<HTMLButtonElement>('.tab-btn');
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', (e) => {
-        const target = e.currentTarget as HTMLButtonElement;
-        tabs.forEach((t) => t.classList.remove('active'));
-        target.classList.add('active');
+  private renderUser(): void {
+    const userNameEl = document.getElementById('userName');
+    const welcomeHeadingEl = document.getElementById('welcomeHeading');
 
-        const filter = target.getAttribute('data-filter');
-        this.filterMateri(filter || 'semua');
-      });
-    });
+    if (userNameEl) userNameEl.textContent = this.userData.name;
+    if (welcomeHeadingEl) welcomeHeadingEl.textContent = `Selamat datang, ${this.userData.name}`;
   }
 
-  // Mengatur fitur pencarian
-  private setupSearch(): void {
-    const searchInput = document.getElementById('searchInput') as HTMLInputElement;
-    if (searchInput) {
-      searchInput.addEventListener('input', (e) => {
-        const query = (e.target as HTMLInputElement).value.toLowerCase();
-        this.searchMateri(query);
-      });
+  private renderProgress(): void {
+    const completedEl = document.getElementById('completedSteps');
+    const progressBarEl = document.getElementById('progressBar');
+
+    if (completedEl) {
+      completedEl.textContent = this.userData.completedSteps.toString();
     }
-  }
 
-  private filterMateri(filterType: string): void {
-    console.log(`Filtering materi by: ${filterType}`);
-    // Logika tambahan untuk menyaring item kartu berdasarkan status
-  }
-
-  private searchMateri(query: string): void {
-    const cards = document.querySelectorAll<HTMLElement>('.materi-card');
-    cards.forEach((card) => {
-      const title = card.querySelector('h3')?.textContent?.toLowerCase() || '';
-      if (title.includes(query)) {
-        card.style.display = 'flex';
-      } else {
-        card.style.display = 'none';
-      }
-    });
-  }
-
-  private setupInteractions(): void {
-    const btnEvaluasi = document.querySelector<HTMLButtonElement>('.btn-evaluasi');
-    if (btnEvaluasi) {
-      btnEvaluasi.addEventListener('click', () => {
-        alert('Memulai evaluasi akhir!');
-      });
+    if (progressBarEl) {
+      const percentage = (this.userData.completedSteps / this.userData.totalSteps) * 100;
+      progressBarEl.style.width = `${percentage}%`;
     }
   }
 }
 
-// Jalankan aplikasi
-new DashboardApp();
+document.addEventListener('DOMContentLoaded', () => {
+  const currentUser: UserProgress = {
+    name: 'Siswa',
+    completedSteps: 16,
+    totalSteps: 16
+  };
+
+  new Dashboard(currentUser);
+});
