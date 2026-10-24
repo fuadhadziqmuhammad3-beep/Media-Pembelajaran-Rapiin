@@ -1,2 +1,5 @@
-.envuploads/
+.env
 tmp/
+uploads/
+*.exe
+*.log
