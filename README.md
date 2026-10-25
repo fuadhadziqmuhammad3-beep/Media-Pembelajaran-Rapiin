@@ -29,16 +29,17 @@ Kebutuhan: Go, MySQL (contoh: XAMPP), dan opsional [Air](https://github.com/air-
 
 1. Nyalakan MySQL (XAMPP) dan buat database kosong di phpMyAdmin dengan nama yang sama
    dengan `DB_NAME` di `.env` (contoh: `rapiin_db`). Tabel dibuat otomatis saat server menyala.
-2. Masuk ke folder backend dan siapkan `.env`:
+2. Masuk ke folder backend dan buat `.env` dengan skrip bantu. `JWT_SECRET` terisi otomatis dan
+   `.env` yang sudah ada tidak akan ditimpa:
 
    ```powershell
    cd backend
-   Copy-Item .env.example .env
+   powershell -ExecutionPolicy Bypass -File .\siapkan-env.ps1
    ```
 
-   Isi nilainya sendiri. **Jangan pernah commit `.env`** (sudah ada di `.gitignore`).
+   Lalu isi sisanya sendiri (`ADMIN_*`, dan `DB_*` bila pengaturan MySQL berbeda). **Jangan pernah commit `.env`** (sudah ada di `.gitignore`).
    Setiap orang memakai database dan akun admin lokalnya sendiri.
-3. Buat `JWT_SECRET` acak (PowerShell):
+3. (Opsional) membuat `JWT_SECRET` baru secara manual (PowerShell):
 
    ```powershell
    $b = New-Object byte[] 48; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [Convert]::ToBase64String($b)
@@ -66,6 +67,9 @@ Kebutuhan: Go, MySQL (contoh: XAMPP), dan opsional [Air](https://github.com/air-
 | `FRONTEND_ORIGIN` | alamat frontend yang diizinkan CORS, pisahkan dengan koma |
 | `PORT` | port server (bawaan 8080) |
 | `GIN_MODE` | `release` atau `debug` |
+| `FRONTEND_URL` | alamat dasar frontend untuk tautan reset kata sandi di email (bawaan `http://localhost:5173`) |
+| `RESET_TOKEN_MENIT` | masa berlaku tautan reset kata sandi dalam menit (bawaan 30, maksimum 1440) |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | pengiriman email. **Kosongkan semuanya untuk mode pengembangan**: tautan reset hanya dicetak di terminal server, tanpa email sungguhan. Untuk Gmail: `smtp.gmail.com`, port `587`, dan sandi aplikasi (bukan kata sandi akun). Port 465 tidak didukung. |
 
 ## Aturan umum API
 
@@ -98,6 +102,8 @@ Penanda akses: **publik**, **login** (admin atau pengguna), **pengguna** (peran 
 | POST | `/api/auth/login` | publik | login admin atau pengguna |
 | GET | `/api/auth/me` | login | data akun yang sedang login |
 | PUT | `/api/auth/password` | login | ganti kata sandi sendiri |
+| POST | `/api/auth/lupa-password` | publik | minta tautan reset kata sandi lewat email |
+| POST | `/api/auth/reset-password` | publik | atur kata sandi baru memakai token dari email |
 | POST | `/api/algoritma/:nama/simulasi` | login | simulasi langkah algoritma |
 
 **Register** `POST /api/auth/register`
@@ -123,6 +129,30 @@ Penanda akses: **publik**, **login** (admin atau pengguna), **pengguna** (peran 
 ```
 `200` → `{ "pesan": "kata sandi berhasil diubah" }`. Kata sandi baru minimal 6 karakter (admin: minimal 8) dan tidak boleh
 sama dengan yang lama. Kata sandi lama salah dibalas `400`, bukan `401`, agar frontend tidak mengira token habis.
+
+**Lupa kata sandi lewat email** (untuk pengguna yang tidak bisa login)
+
+1. `POST /api/auth/lupa-password`
+
+   ```json
+   { "email": "a@b.com" }
+   ```
+   Selalu `200` dengan pesan yang sama, baik email terdaftar maupun tidak (supaya email tidak bisa diperiksa orang lain):
+   `{ "pesan": "jika email terdaftar, tautan untuk mengatur ulang kata sandi telah dikirim" }`.
+   Bila terdaftar dan akun aktif, server mengirim email berisi tautan
+   `FRONTEND_URL/reset-password?token=<64 karakter>`. Permintaan baru untuk akun yang sama dalam 60 detik diabaikan.
+2. `POST /api/auth/reset-password`
+
+   ```json
+   { "token": "<64 karakter dari tautan>", "password_baru": "minimal6karakter" }
+   ```
+   `200` → `{ "pesan": "kata sandi berhasil diatur ulang, silakan login" }`.
+   `400` bila token salah, sudah dipakai, atau kedaluwarsa (`"tautan reset tidak valid atau sudah kedaluwarsa"`),
+   atau bila `token` bukan tepat 64 karakter heksadesimal / kata sandi kurang dari 6 karakter
+   (`"data tidak valid"`; untuk admin minimal 8 karakter).
+   Token hanya berlaku sekali dan semua token lain milik akun itu ikut dicabut.
+
+Alternatif tanpa email: admin dapat membuat kata sandi sementara lewat `PUT /api/admin/pengguna/:id/password`.
 
 **Simulasi** `POST /api/algoritma/:nama/simulasi` dengan `:nama` salah satu dari
 `bubble_sort`, `selection_sort`, `merge_sort`, `quick_sort`.
@@ -223,3 +253,9 @@ Gunakan akun uji, jangan akun asli, dan jangan menempelkan token atau kata sandi
 
 Folder `frontend/` dikerjakan oleh tim frontend. Alamat dev yang diizinkan CORS secara bawaan:
 `http://localhost:5173` dan `http://127.0.0.1:5173` (ubah lewat `FRONTEND_ORIGIN` di `.env` backend).
+
+Halaman yang perlu dibuat untuk fitur lupa kata sandi:
+
+- **Lupa kata sandi:** form email, memanggil `POST /api/auth/lupa-password`, lalu menampilkan pesan dari respons.
+- **`/reset-password?token=...`:** membaca `token` dari alamat, form kata sandi baru, memanggil
+  `POST /api/auth/reset-password`. Alamat halaman ini harus sama dengan yang dibentuk backend dari `FRONTEND_URL`.
