@@ -67,6 +67,8 @@ func main() {
 		auth.POST("/login", handlers.Login)
 		auth.GET("/me", middleware.AuthRequired(), handlers.Me)
 		auth.PUT("/password", middleware.AuthRequired(), handlers.GantiPassword)
+		auth.POST("/lupa-password", handlers.LupaPassword)
+		auth.POST("/reset-password", handlers.ResetPasswordDenganToken)
 
 		api.POST("/algoritma/:nama/simulasi", middleware.AuthRequired(), handlers.SimulasiAlgoritma)
 

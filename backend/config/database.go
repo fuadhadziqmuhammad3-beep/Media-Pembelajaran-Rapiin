@@ -42,6 +42,7 @@ func ConnectDatabase() {
 		&models.SesiKuis{},
 		&models.JawabanUser{},
 		&models.ProgresMateri{},
+		&models.ResetPassword{},
 	)
 	if err != nil {
 		log.Fatal("Gagal migrasi tabel: ", err)
