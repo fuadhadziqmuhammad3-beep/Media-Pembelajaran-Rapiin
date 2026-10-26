@@ -1,0 +1,387 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-primary: #f8c0ca;
+  --bg-secondary: #fbe3e8;
+  --sidebar-dark: #3a1c24;
+  --text-main: #3d232a;
+  --text-muted: #8d626d;
+  --pink-accent: #f87893;
+  --pink-card: #ffffff;
+  --green-indicator: #81e2cd;
+  --pink-indicator: #ff91a4;
+  --dark-pink-indicator: #d84364;
+  --border-radius: 20px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+  background-color: var(--bg-primary);
+  min-height: 100vh;
+}
+
+.beranda-container {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  padding: 15px;
+  gap: 15px;
+}
+
+/* Outer Mini Sidebar */
+.mini-sidebar {
+  width: 65px;
+  background-color: var(--sidebar-dark);
+  border-radius: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+  color: #fff;
+}
+
+.mini-sidebar .logo {
+  font-size: 11px;
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+.mini-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  flex-grow: 1;
+}
+
+.mini-item {
+  color: #c9a7b0;
+  font-size: 18px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  transition: all 0.2s;
+}
+
+.mini-item.active, .mini-item:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+/* Main Sidebar Navigation */
+.main-sidebar {
+  width: 230px;
+  background-color: var(--bg-secondary);
+  border-radius: var(--border-radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow-y: auto;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #c98ba0;
+}
+
+.user-name {
+  font-weight: 600;
+  color: var(--text-main);
+  font-size: 14px;
+}
+
+.section-title {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-list li a {
+  display: block;
+  text-decoration: none;
+  color: var(--text-main);
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.nav-list li.active a {
+  background-color: #ffffff;
+  font-weight: 600;
+}
+
+.sub-materi-tree {
+  font-size: 12px;
+}
+
+.tree-group {
+  margin-bottom: 10px;
+}
+
+.tree-header {
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.tree-children {
+  list-style: none;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--text-muted);
+}
+
+/* Main Content Area */
+.main-content {
+  flex-grow: 1;
+  background-color: var(--bg-secondary);
+  border-radius: var(--border-radius);
+  padding: 25px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+.welcome-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2b181d;
+}
+
+.welcome-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Banner Grid */
+.banner-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 15px;
+}
+
+.banner-card {
+  background: var(--pink-card);
+  border-radius: var(--border-radius);
+  padding: 20px;
+}
+
+.card-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.progress-value {
+  font-size: 38px;
+  font-weight: 800;
+  color: #2b181d;
+  margin: 4px 0;
+}
+
+.badge-pill {
+  display: inline-block;
+  background-color: #e5cfd4;
+  color: var(--text-main);
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.link-action {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.animation-card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #5c3f46;
+  font-size: 22px;
+}
+
+/* Materi Section */
+.materi-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.materi-header h2 {
+  font-size: 20px;
+}
+
+.materi-controls {
+  display: flex;
+  gap: 12px;
+}
+
+.filter-tabs {
+  background: var(--pink-card);
+  padding: 3px;
+  border-radius: 10px;
+  display: flex;
+  gap: 3px;
+}
+
+.filter-btn {
+  border: none;
+  background: transparent;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: var(--pink-accent);
+  color: #fff;
+}
+
+.search-box {
+  background: var(--pink-card);
+  display: flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 15px;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  font-size: 12px;
+  background: transparent;
+}
+
+/* Materi Grid */
+.materi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.materi-card {
+  background: var(--pink-card);
+  border-radius: var(--border-radius);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.materi-card:hover {
+  transform: translateY(-2px);
+}
+
+.card-indicators {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+.dot.pink { background-color: var(--pink-indicator); }
+.dot.dark-pink { background-color: var(--dark-pink-indicator); }
+.dot.green { background-color: var(--green-indicator); }
+
+.materi-card h3 {
+  font-size: 18px;
+}
+
+.progress-bar-group {
+  display: flex;
+  gap: 5px;
+}
+
+.bar {
+  height: 5px;
+  flex: 1;
+  background-color: #f1d3d9;
+  border-radius: 3px;
+}
+
+.bar.full {
+  background-color: var(--pink-accent);
+}
+
+.card-footer-info {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Banner Evaluasi */
+.evaluasi-card {
+  background: var(--pink-card);
+  border-radius: var(--border-radius);
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.evaluasi-info h3 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.evaluasi-info p {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.btn-evaluasi {
+  background-color: var(--pink-accent);
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
