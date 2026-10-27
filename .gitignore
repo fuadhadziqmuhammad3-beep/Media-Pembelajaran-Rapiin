@@ -3,3 +3,4 @@ tmp/
 uploads/
 *.exe
 *.log
+node_modules/
