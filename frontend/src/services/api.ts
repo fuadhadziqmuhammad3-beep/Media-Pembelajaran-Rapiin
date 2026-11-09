@@ -1,4 +1,4 @@
-import type { AuthResp, ErrorResp, LoginInput, MeResp, RingkasanProgres } from "../types/api";
+import type { AuthResp, ErrorResp, LoginInput, MeResp, RegisterInput, RingkasanProgres } from "../types/api";
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8080";
 const KUNCI_TOKEN = "rapiin_token";
@@ -55,3 +55,4 @@ export async function panggil<T>(metode: string, jalur: string, body?: unknown):
 export const masuk = (input: LoginInput) => panggil<AuthResp>("POST", "/api/auth/login", input);
 export const dataAkun = () => panggil<MeResp>("GET", "/api/auth/me");
 export const ringkasanProgres = () => panggil<RingkasanProgres>("GET", "/api/progres");
+export const daftar = (input: RegisterInput) => panggil<AuthResp>("POST", "/api/auth/register", input);

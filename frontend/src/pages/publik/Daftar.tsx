@@ -2,12 +2,13 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 // Asumsi ada fungsi daftar/register di file api.ts Anda
-import { GalatApi, Daftar, simpanToken } from "../../services/api"; 
+import { GalatApi, daftar, simpanToken } from "../../services/api";
 import "./Daftar.css";
 
 export default function Daftar() {
 const navigate = useNavigate();
 const [nama, setNama] = useState("");
+const [username, setUsername] = useState("");
 const [email, setEmail] = useState("");
 const [password, setPassword] = useState("");
 const [loading, setLoading] = useState(false);
@@ -18,7 +19,7 @@ async function handleSubmit(e: FormEvent) {
     setLoading(true);
     setGalat("");
     try {
-      const r = await Daftar({email, password });
+      const r = await daftar({ nama, username, email, password });
       simpanToken(r.token);
       navigate("/");
     } catch (err) {
@@ -59,6 +60,14 @@ async function handleSubmit(e: FormEvent) {
                   onChange={(e) => setNama(e.target.value)} required />
               </div>
 
+              <div className="form-group">
+                <label htmlFor="username">Username</label>
+                <input id="username" type="text" className="form-control" value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  required minLength={3} maxLength={50} pattern="[A-Za-z0-9]+"
+                  title="Hanya huruf dan angka, 3 sampai 50 karakter" />
+              </div>
+              
               <div className="form-group">
                 <label htmlFor="email">Email</label>
                 <input id="email" type="email" className="form-control" value={email}
