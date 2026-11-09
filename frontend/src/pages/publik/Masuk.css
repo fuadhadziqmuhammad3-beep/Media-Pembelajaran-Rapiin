@@ -18,20 +18,21 @@ body {
 }
 
 /* Panel Kiri */
-.left-panel {
+left-panel {
     flex: 1;
     background: linear-gradient(135deg, #4d1e34 0%, #732240 100%);
     color: white;
-    padding: 60px 50px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
 }
 
 .left-content {
-    margin-top: auto;
-    margin-bottom: auto;
-    max-width: 420px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 50px;
+    max-width: 480px;
 }
 
 .left-content h1 {
