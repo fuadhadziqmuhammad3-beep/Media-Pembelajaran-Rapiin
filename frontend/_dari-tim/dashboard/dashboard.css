@@ -37,6 +37,7 @@ body {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
+/* ---------- Sidebar gelap (rail) ---------- */
 .sidebar-dark {
   width: 64px;
   background-color: #431f2a;
@@ -94,6 +95,7 @@ body {
   cursor: pointer;
 }
 
+/* ---------- Sidebar terang (menu) ---------- */
 .sidebar-light {
   width: 190px;
   background-color: #ffdce5;
@@ -180,7 +182,7 @@ body {
 .menu-item.active {
   background-color: #ffffff;
   color: #401f28;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .menu-item-left {
@@ -225,6 +227,7 @@ body {
   cursor: pointer;
 }
 
+/* ---------- Konten utama ---------- */
 .main-content {
   flex: 1;
   background-color: #ffe6ec;
@@ -248,6 +251,7 @@ body {
   margin-top: 4px;
 }
 
+/* ---------- Kartu ringkasan ---------- */
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -298,6 +302,7 @@ body {
   color: #3b1924;
 }
 
+/* ---------- Progres per materi ---------- */
 .materials-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -321,41 +326,56 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 4px;
+  gap: 10px;
+  margin-bottom: 6px;
   font-size: 8px;
   color: #7a5862;
   font-weight: 500;
 }
 
+.progress-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  justify-content: flex-end;
+}
+
 .progress-bar-container {
-  width: 100px;
-  height: 6px;
-  background-color: #f5f5f5;
-  border-radius: 4px;
+  flex: 1;
+  max-width: 180px;
+  height: 8px;
+  border-radius: 999px;
   overflow: hidden;
 }
 
 .progress-bar-fill {
   height: 100%;
-  border-radius: 4px;
-}
-
-.fill-pink {
-  background-color: #d82b58;
-}
-
-.fill-mint {
-  background-color: #52e5b5;
+  border-radius: 999px;
 }
 
 .progress-text {
   font-size: 8px;
   font-weight: bold;
   color: #3b1924;
-  width: 14px;
+  min-width: 24px;
   text-align: right;
 }
 
+/* Status warna: merah = kosong, kuning = sebagian, hijau = tuntas */
+.status-kosong { background: #f4b6b6; }
+.fill-kosong   { background: #d92d2d; }
+.text-kosong   { color: #d92d2d; font-weight: 600; }
+
+.status-sebagian { background: #fbe4a6; }
+.fill-sebagian   { background: #f0a800; }
+.text-sebagian   { color: #b87f00; font-weight: 600; }
+
+.status-tuntas { background: #c3f0e2; }
+.fill-tuntas   { background: #2fbf8f; }
+.text-tuntas   { color: #1f9d73; font-weight: 600; }
+
+/* ---------- Aktivitas terbaru ---------- */
 .activity-card {
   background-color: #ffffff;
   border-radius: 14px;
@@ -376,6 +396,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: 4px 0;
 }
 
 .user-name {
@@ -400,6 +421,20 @@ body {
 .activity-bar {
   flex: 1;
   height: 8px;
+  background-color: #f4b6b6;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.activity-bar-fill {
+  height: 100%;
   background-color: #d82b58;
   border-radius: 4px;
+}
+
+.empty-text {
+  text-align: center;
+  color: #8c8c8c;
+  font-size: 10px;
+  padding: 12px 0;
 }
