@@ -1,0 +1,3 @@
+.soal{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.soal .dark{width:100%;min-height:128px}
+.soal h2{font-size:26px}

@@ -56,3 +56,15 @@ export const masuk = (input: LoginInput) => panggil<AuthResp>("POST", "/api/auth
 export const dataAkun = () => panggil<MeResp>("GET", "/api/auth/me");
 export const ringkasanProgres = () => panggil<RingkasanProgres>("GET", "/api/progres");
 export const daftar = (input: RegisterInput) => panggil<AuthResp>("POST", "/api/auth/register", input);
+
+// TAMBAHAN: halaman Lupa Kata Sandi, Kata Sandi Baru, Tambah Soal, dan tombol keluar
+export type PesanResp = { pesan?: string };
+export type SoalInput = { materi: string; pertanyaan: string; kode: string; penjelasan: string };
+
+export const lupaSandi = (email: string) =>
+  panggil<PesanResp>("POST", "/api/auth/lupa-sandi", { email });
+export const resetSandi = (token: string, password: string) =>
+  panggil<PesanResp>("POST", "/api/auth/reset-sandi", { token, password });
+export const tambahSoal = (input: SoalInput) =>
+  panggil<PesanResp>("POST", "/api/admin/soal", input);
+export const keluar = () => simpanToken(null);

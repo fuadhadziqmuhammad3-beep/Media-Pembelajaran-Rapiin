@@ -1,0 +1,4 @@
+.isi-spesial{border-radius:28px;min-height:340px;padding:26px 36px}
+.panel{background:var(--panel);border-radius:20px;padding:26px 24px;width:385px;box-shadow:0 4px 8px #0003;display:flex;flex-direction:column;gap:30px}
+.isi-spesial .kode{height:290px;max-width:230px}
+.aksi2{display:flex;gap:24px}

@@ -1,0 +1,8 @@
+.form{background:#edc5ca;border-radius:24px;padding:28px 20px;display:flex;flex-direction:column;gap:8px}
+.form label{font-size:13px;margin-left:26px}
+.form small{font-size:12px;color:var(--mut);margin-left:26px}
+.form textarea{width:100%;border:1px solid var(--pink);border-radius:24px;background:var(--card);padding:16px;font:inherit;resize:vertical}
+.baris2{display:flex;justify-content:space-between;align-items:center}
+.baris2 .btn{box-shadow:none;font-weight:500;padding:8px 24px}
+.aksi4{display:flex;gap:34px;margin:6px 0 0 6px}
+.aksi4 .btn{padding:12px 36px;font-size:13px;font-weight:500}

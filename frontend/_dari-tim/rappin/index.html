@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Sorting</title>
+
+    <!--
+        index.html = pintu masuk satu-satunya. Halaman dipilih dari hash URL
+        (bagian pertama sebelum "/"):
+            index.html                          -> sign-in
+            index.html#daftar                   -> Daftar
+            index.html#lupa-sandi               -> lupa-sandi
+            index.html#admin-bank-soal/merge    -> admin-bank-soal (tab merge)
+        Nama hash = nama file di src/pages (kecuali daftar -> Daftar).
+        Build: npm install && npm run build  (hasil di folder dist/)
+    -->
+    <script>
+        var JUDUL = {
+            'sign-in': 'Masuk ke Akunmu', 'Daftar': 'Buat Akun Baru', 'lupa-sandi': 'Lupa Kata Sandi?',
+            'sandi-baru': 'Kata Sandi Baru', 'beranda': 'Beranda', 'materi': 'Bubble Sort - Materi',
+            'animasi': 'Bubble Sort - Animasi', 'kuis': 'Bubble Sort - Kuis', 'kuis-selesai': 'Kuis Selesai',
+            'soal-spesial': 'Soal Spesial', 'soal-spesial-merge': 'Soal Spesial - Merge Sort',
+            'pembahasan': 'Pembahasan', 'admin-dashboard': 'Dashboard Admin', 'admin-pengguna': 'Pengguna',
+            'admin-pengguna-detail': 'Detail Pengguna', 'admin-materi': 'Materi',
+            'admin-bank-soal': 'Bank Soal', 'admin-tambah-soal': 'Tambah Soal'
+        };
+        var hash = location.hash.slice(1).split('/')[0];
+        var HALAMAN = (hash === 'daftar') ? 'Daftar' : (JUDUL[hash] ? hash : 'sign-in');
+        document.title = JUDUL[HALAMAN];
+        // CSS dimuat sebelum halaman digambar supaya tidak berkedip
+        document.write('<link rel="stylesheet" href="dist/' + HALAMAN + '.css">');
+    </script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script>
+        // Pindah halaman saat hash berubah (toggle Masuk/Daftar, menu, tombol Lanjut/Kembali)
+        window.addEventListener('hashchange', function () { location.reload(); });
+
+        // Muat JavaScript hasil build halaman yang dipilih
+        var skrip = document.createElement('script');
+        skrip.src = 'dist/' + HALAMAN + '.js';
+        document.body.appendChild(skrip);
+    </script>
+</body>
+</html>

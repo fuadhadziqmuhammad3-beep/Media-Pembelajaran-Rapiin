@@ -1,0 +1,10 @@
+.tabs{display:flex;gap:12px}
+.tabs .btn{font-size:11px;padding:10px 14px;border-color:transparent}
+.soal-bahas{display:flex;flex-direction:column;gap:10px}
+.soal-bahas .no{font-size:16px}
+.status{font-size:10px;font-weight:700;padding:3px 12px;border-radius:99px}
+.status.Salah{background:#ff9fb2;color:var(--red)}
+.status.Benar{background:#9bd9a7;color:#1a7a2e}
+.soal-bahas .dark{min-height:140px}
+.bahas{background:#ffc7d4;border-radius:10px;padding:10px 12px;color:var(--mut);font-size:13px;box-shadow:0 3px 5px #0003}
+.kode-prog{min-height:210px;display:grid;place-items:center;font-size:24px;box-shadow:0 4px 8px #0003}

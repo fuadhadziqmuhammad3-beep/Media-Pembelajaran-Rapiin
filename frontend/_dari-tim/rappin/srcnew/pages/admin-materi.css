@@ -1,0 +1,5 @@
+.judul{display:flex;justify-content:space-between;align-items:center}
+.kosong{display:grid;place-items:center;min-height:98px;text-align:center}
+.bawaan{display:flex;justify-content:space-between;align-items:center;min-height:98px;margin-bottom:22px}
+.bawaan b{font-size:16px}
+.btn.lihat{background:transparent;box-shadow:none;font-weight:500}
