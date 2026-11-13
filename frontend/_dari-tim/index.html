@@ -3,50 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masuk ke Akunmu</title>
-    <link rel="stylesheet" href="sign-in.css">
+    <title>Belajar Sorting</title>
+
+    <!--
+        index.html = pintu masuk satu-satunya.
+        Halaman dipilih dari hash URL:
+            index.html          -> halaman Masuk   (sign-in.tsx + sign-in.css)
+            index.html#daftar   -> halaman Daftar  (Daftar.tsx  + Daftar.css)
+        File .tsx dikompilasi ke folder dist/ (lihat catatan build di bawah).
+    -->
+    <script>
+        var HALAMAN = (location.hash === '#daftar') ? 'Daftar' : 'sign-in';
+        document.title = (HALAMAN === 'Daftar') ? 'Buat Akun Baru' : 'Masuk ke Akunmu';
+        // CSS dimuat sebelum halaman digambar supaya tidak berkedip
+        document.write('<link rel="stylesheet" href="dist/' + HALAMAN + 'sign-in.css">');
+    </script>
 </head>
 <body>
-    <div class="container">
-        <!-- Panel Kiri -->
-        <div class="left-panel">
-            <div class="left-content">
-                <h1>Belajar sorting dengan website interaktif.</h1>
-                <p>Empat algoritma, animasi langkah demi langkah, kuis kode C, dan soal deret lepas</p>
-            </div>
-            <div class="footer-text">
-                Web Interaktif 2026 &copy;
-            </div>
-        </div>
+    <div id="root"></div>
 
-        <!-- Panel Kanan -->
-        <div class="right-panel">
-            <div class="card">
-                <div class="toggle-buttons">
-                    <button class="toggle-btn active">Masuk</button>
-                    <button class="toggle-btn">Daftar</button>
-                </div>
+    <script>
+        // Pindah halaman saat tombol toggle Masuk/Daftar ditekan
+        window.addEventListener('hashchange', function () { location.reload(); });
 
-                <h2 class="card-title">Masuk ke Akunmu</h2>
-                <p class="card-subtitle">Progres belajarmu tersimpan di akun ini</p>
-
-                <form id="signInForm">
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" class="form-control" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="password">Kata Sandi</label>
-                        <input type="password" id="password" class="form-control" required>
-                    </div>
-
-                    <button type="submit" class="btn-submit">Masuk</button>
-
-                    <a href="#" class="forgot-link">Lupa kata sandi?</a>
-                </form>
-            </div>
-        </div>
-    </div>
+        // Muat JavaScript halaman yang dipilih
+        var skrip = document.createElement('script');
+        skrip.src = 'dist/' + HALAMAN + 'sign-in.tsx';
+        document.body.appendChild(skrip);
+    </script>
 </body>
 </html>

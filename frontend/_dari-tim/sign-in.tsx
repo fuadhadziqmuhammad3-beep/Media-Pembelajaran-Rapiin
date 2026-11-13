@@ -47,7 +47,7 @@ const SignInApp: React.FC = () => {
                     <p>Empat algoritma, animasi langkah demi langkah, kuis kode C, dan soal deret lepas</p>
                 </div>
                 <div className="footer-text">
-                    Web Interaktif 2026 &copy;
+                    Web Interaktif  2026   ©
                 </div>
             </div>
 
@@ -55,8 +55,14 @@ const SignInApp: React.FC = () => {
             <div className="right-panel">
                 <div className="card">
                     <div className="toggle-buttons">
-                        <button className="toggle-btn active">Masuk</button>
-                        <button className="toggle-btn">Daftar</button>
+                        <button type="button" className="toggle-btn active">Masuk</button>
+                        <button
+                            type="button"
+                            className="toggle-btn"
+                            onClick={() => { window.location.hash = '#daftar'; }}
+                        >
+                            Daftar
+                        </button>
                     </div>
 
                     <h2 className="card-title">Masuk ke Akunmu</h2>
