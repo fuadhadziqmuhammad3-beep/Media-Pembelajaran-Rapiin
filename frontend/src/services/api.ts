@@ -1,16 +1,23 @@
-import type { AuthResp, ErrorResp, LoginInput, MeResp, RegisterInput, RingkasanProgres } from "../types/api";
+import type { AuthResp, ErrorResp, LoginInput, LupaPasswordInput, MateriBerProgres, MeResp, PesanResp, Progres, RegisterInput, ResetPasswordInput, RingkasanProgres, SimulasiInput, SimulasiResp } from "../types/api";
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8080";
 const KUNCI_TOKEN = "rapiin_token";
 
 export function ambilToken(): string | null {
-  try { return localStorage.getItem(KUNCI_TOKEN); } catch { return null; }
+  try {
+    return localStorage.getItem(KUNCI_TOKEN);
+  } catch {
+    return null;
+  }
 }
+
 export function simpanToken(token: string | null): void {
   try {
     if (token) localStorage.setItem(KUNCI_TOKEN, token);
     else localStorage.removeItem(KUNCI_TOKEN);
-  } catch { /* penyimpanan diblokir: abaikan */ }
+  } catch {
+    /* penyimpanan diblokir: abaikan */
+  }
 }
 
 export class GalatApi extends Error {
@@ -51,20 +58,22 @@ export async function panggil<T>(metode: string, jalur: string, body?: unknown):
   return data as T;
 }
 
-// Satu fungsi kecil per endpoint, dengan tipe dari types/api.ts
 export const masuk = (input: LoginInput) => panggil<AuthResp>("POST", "/api/auth/login", input);
 export const dataAkun = () => panggil<MeResp>("GET", "/api/auth/me");
 export const ringkasanProgres = () => panggil<RingkasanProgres>("GET", "/api/progres");
 export const daftar = (input: RegisterInput) => panggil<AuthResp>("POST", "/api/auth/register", input);
+export const lupaPassword = (input: LupaPasswordInput) => panggil<PesanResp>("POST", "/api/auth/lupa-password", input);
+export const resetPassword = (input: ResetPasswordInput) => panggil<PesanResp>("POST", "/api/auth/reset-password", input);
+export const daftarMateri = () => panggil<{ data: MateriBerProgres[] }>("GET", "/api/materi");
 
-// TAMBAHAN: halaman Lupa Kata Sandi, Kata Sandi Baru, Tambah Soal, dan tombol keluar
-export type PesanResp = { pesan?: string };
-export type SoalInput = { materi: string; pertanyaan: string; kode: string; penjelasan: string };
+/** Pesan galat yang aman ditampilkan ke pengguna. */
+export const pesanGalat = (err: unknown): string => (err instanceof GalatApi ? err.message : "Terjadi kesalahan");
+/** Alamat gambar dari backend berbentuk "/uploads/materi/xxx.jpg": awali dengan alamat server. */
+export const urlBackend = (jalur: string): string => (jalur.startsWith("http") ? jalur : `${BASE_URL}${jalur}`);
 
-export const lupaSandi = (email: string) =>
-  panggil<PesanResp>("POST", "/api/auth/lupa-sandi", { email });
-export const resetSandi = (token: string, password: string) =>
-  panggil<PesanResp>("POST", "/api/auth/reset-sandi", { token, password });
-export const tambahSoal = (input: SoalInput) =>
-  panggil<PesanResp>("POST", "/api/admin/soal", input);
-export const keluar = () => simpanToken(null);
+export const detailMateri = (id: number) => panggil<{ materi: MateriBerProgres }>("GET", `/api/materi/${id}`);
+/** Hanya "materi" dan "animasi" yang ditandai manual; kuis dan soal spesial otomatis saat selesai. */
+export const tandaiTahap = (id: number, tahap: "materi" | "animasi") =>
+  panggil<{ progres: Progres }>("POST", `/api/materi/${id}/progres/${tahap}`);
+export const simulasi = (algoritma: string, input: SimulasiInput) =>
+  panggil<SimulasiResp>("POST", `/api/algoritma/${algoritma}/simulasi`, input);

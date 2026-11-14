@@ -1,0 +1,4 @@
+.rail button.out{background:none;border:0;color:inherit;cursor:pointer;margin-top:auto;display:flex}
+.rail a{display:flex;color:inherit}
+.rail a.on{background:#d9a3b3;color:var(--rail);padding:10px;border-radius:12px}
+.nav a[aria-disabled="true"]{opacity:.5;cursor:not-allowed}

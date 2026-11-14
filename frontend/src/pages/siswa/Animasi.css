@@ -1,0 +1,8 @@
+.isi-anim{border-radius:28px;min-height:480px;padding:26px 36px}
+.isi-anim .galat{color:#c0264b;font-size:12px}
+.isi-anim .row{align-items:center}
+.isi-anim .ctl button:disabled{opacity:.5;cursor:not-allowed}
+.isi-anim .kode{margin:0;padding:12px 0;max-height:420px;overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--ink)}
+.isi-anim .kode .baris{display:block;padding:1px 12px;white-space:pre}
+.isi-anim .kode .baris.sorot{background:#ff9fb2;font-weight:700}
+.isi-anim .kode .no{display:inline-block;width:2em;color:var(--mut);user-select:none}

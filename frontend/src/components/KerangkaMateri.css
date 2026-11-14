@@ -1,0 +1,5 @@
+.pelajaran{display:flex;flex-direction:column;gap:18px;flex:1}
+.pelajaran .steps b.belum{background:#d9d9d9}
+.pelajaran .steps a.kunci{opacity:.5;cursor:not-allowed}
+.pelajaran .btn:disabled{opacity:.6;cursor:not-allowed}
+.pelajaran .galat{color:#c0264b;font-size:13px}

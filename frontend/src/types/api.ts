@@ -1,6 +1,6 @@
 // types/api.ts — tipe respons API backend RAPIIN (Go + Gin).
 // Sumber: struct + tag json di backend/handlers dan backend/models, dicocokkan dengan c.JSON(...).
-// Tanda [BELUM TERVERIFIKASI] = respons terpotong saat dicek, field bisa kurang.
+// Tanda [BELUM TERVERIFIKASI] = bagian yang belum dicek langsung ke kode Go, bisa kurang atau berbeda.
 // Waktu (time.Time) dikirim sebagai string ISO 8601. Pointer Go (*T) menjadi `T | null`.
 
 // ───────── Umum ─────────
@@ -95,10 +95,10 @@ export interface Progres {
   status: StatusMateri;
   terbuka: TahapTerbuka;
 }
-// GET /api/materi/:id → { materi }.
-// [BELUM TERVERIFIKASI] elemen GET /api/materi (daftar) diasumsikan sama dengan MateriBerProgres.
+// GET /api/materi/:id → { materi: MateriBerProgres } (terverifikasi).
+// GET /api/materi → { data: MateriBerProgres[] } (terverifikasi; isi_materi dikosongkan, urut urutan ASC).
 export interface MateriBerProgres extends Materi { progres: Progres }
-export interface AlgoritmaInfo { [kunci: string]: unknown } // [BELUM TERVERIFIKASI] isi algoritma.Daftar
+export type AlgoritmaInfo = NamaAlgoritma[]; // terverifikasi: algoritma.Daftar = ["bubble_sort","selection_sort","merge_sort","quick_sort"]
 
 // Ringkasan beranda: GET /api/progres
 export interface RingkasanProgres {
@@ -208,7 +208,8 @@ export interface Petunjuk {
 }
 export interface PetunjukResp { petunjuk: Petunjuk }
 
-// Simulasi animasi: POST /api/algoritma/:nama/simulasi
+// Simulasi animasi: POST /api/algoritma/:nama/simulasi (terverifikasi dari handler SimulasiAlgoritma:
+// data 2–12 angka, tiap angka -999..999; saat ini hanya bubble_sort yang punya mesin, lainnya membalas 501).
 export interface SimulasiInput { data: number[]; arah: ArahUrutan }
 export interface LangkahSimulasi {
   aksi: AksiLangkah;
@@ -230,8 +231,7 @@ export interface SimulasiResp {
   langkah: LangkahSimulasi[];
 }
 
-// Evaluasi Akhir: GET /api/evaluasi/status
-// [BELUM TERVERIFIKASI] respons terpotong setelah `terakhir_selesai`.
+// Evaluasi Akhir: GET /api/evaluasi/status (terverifikasi dari evaluasi_user.go).
 export interface StatusEvaluasi {
   terbuka: boolean;
   alasan: string;
@@ -313,7 +313,7 @@ export interface SoalInput {
   pembahasan?: string | null;
   batas_salah?: number | null;
   kode_soal?: string | null;                              // fill_blank
-  kunci?: { nomor_kosong: number; jawaban: string[] }[];  // fill_blank [BELUM TERVERIFIKASI: bentuk kunciInput]
+  kunci?: { nomor_kosong: number; jawaban: string[] }[];  // fill_blank
   arah_urutan?: string | null;                            // drag_drop
   data_awal?: number[];                                   // drag_drop
 }
@@ -396,7 +396,9 @@ export interface AktivitasDashboard {
   persen: number;
   aktivitas_terakhir: ISOWaktu;
 }
-// GET /api/admin/dashboard — [BELUM TERVERIFIKASI] respons terpotong; kunci di luar `ringkasan` belum terlihat.
+// GET /api/admin/dashboard (terverifikasi dari admin_dashboard.go).
+// Catatan: tipe angka pasti `rata_rata_progres` dan `rata_rata_skor_evaluasi` (bulat atau desimal, bisa null)
+// belum dicek di kode; bila perlu cek variabel rataProgres dan rataEvaluasi.
 export interface DashboardResp {
   ringkasan: {
     total_siswa: number;
@@ -405,7 +407,8 @@ export interface DashboardResp {
     rata_rata_progres: number;
     selesai_semua_materi: number;
     siswa_mengerjakan_evaluasi: number;
-    [kunci: string]: unknown;
+    rata_rata_skor_evaluasi: number;
   };
-  [kunci: string]: unknown;
+  progres_per_materi: RekapMateriDashboard[];
+  aktivitas_terbaru: AktivitasDashboard[];
 }
