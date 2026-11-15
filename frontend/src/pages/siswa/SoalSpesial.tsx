@@ -98,7 +98,7 @@ export default function SoalSpesial() {
       let judul = h.diterima ? "Benar!" : "Belum tepat.";
       if (h.status === "benar") judul = `Selesai! +${h.point_didapat} poin`;
       if (h.status === "gagal") judul = "Kesempatan habis.";
-      const p: Pesan = { jenis: h.diterima ? "ok" : "salah", judul, teks: h.penjelasan };
+      const p: Pesan = { jenis: h.diterima ? "ok" : "salah", judul, teks: h.penjelasan.replace(/^Belum tepat\.\s*/, "") };
       setPesan((m) => ({ ...m, [q.id_soal]: p }));
       if (h.sesi_selesai) {
         await muatUlang();

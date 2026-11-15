@@ -1,4 +1,4 @@
-import type { AuthResp, ErrorResp, JawabKuisInput, LangkahInput, LangkahResp, PembahasanResp, PetunjukResp, JawabKuisResp, LoginInput, LupaPasswordInput, MateriBerProgres, MeResp, PesanResp, Progres, RegisterInput, ResetPasswordInput, RingkasanProgres, SesiResp, SesiTerakhirResp, SimulasiInput, SimulasiResp } from "../types/api";
+import type { AuthResp, StatusEvaluasi, ErrorResp, JawabKuisInput, LangkahInput, LangkahResp, PembahasanResp, PetunjukResp, JawabKuisResp, LoginInput, LupaPasswordInput, MateriBerProgres, MeResp, PesanResp, Progres, RegisterInput, ResetPasswordInput, RingkasanProgres, SesiResp, SesiTerakhirResp, SimulasiInput, SimulasiResp } from "../types/api";
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8080";
 const KUNCI_TOKEN = "rapiin_token";
@@ -98,5 +98,10 @@ export const petunjukSpesial = (idSesi: number, idSoal: number) =>
 
 // ───────── Pembahasan ─────────
 export const pembahasanSesi = (idSesi: number) => panggil<PembahasanResp>("GET", `/api/sesi/${idSesi}/pembahasan`);
-/** [BELUM TERVERIFIKASI bentuk responsnya: diasumsikan sama dengan kuis/terakhir; dicek saat halaman Evaluasi dibuat] */
-export const evaluasiTerakhir = () => panggil<SesiTerakhirResp>("GET", "/api/evaluasi/terakhir");
+/** Terverifikasi (evaluasi_user.go): pembahasan evaluasi terakhir yang SELESAI, bentuknya sama dengan pembahasan sesi. 404 bila belum ada. */
+export const evaluasiTerakhir = () => panggil<PembahasanResp>("GET", "/api/evaluasi/terakhir");
+
+// ───────── Evaluasi Akhir ─────────
+export const statusEvaluasi = () => panggil<StatusEvaluasi>("GET", "/api/evaluasi/status");
+/** 201 = sesi baru, 200 = melanjutkan sesi yang berlangsung. */
+export const mulaiEvaluasi = () => panggil<SesiResp>("POST", "/api/evaluasi/mulai");

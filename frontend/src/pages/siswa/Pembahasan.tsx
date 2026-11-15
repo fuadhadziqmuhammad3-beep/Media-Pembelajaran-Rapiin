@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useDataSiswa } from "../../components/dataSiswa";
 import PemutarLangkah from "../../components/PemutarLangkah";
-import { evaluasiTerakhir, kuisTerakhir, pembahasanSesi, pesanGalat, spesialTerakhir, urlBackend } from "../../services/api";
+import { evaluasiTerakhir, GalatApi, kuisTerakhir, pembahasanSesi, pesanGalat, spesialTerakhir, urlBackend } from "../../services/api";
 import type { PembahasanResp, PembahasanSoal, SesiTerakhirResp } from "../../types/api";
 import "./Pembahasan.css";
 
@@ -84,7 +84,12 @@ export default function Pembahasan() {
       try {
         let d: Data;
         if (evaluasi) {
-          d = { kuis: null, spesial: await muatPembahasan(await evaluasiTerakhir()) };
+          try {
+            d = { kuis: null, spesial: await evaluasiTerakhir() };
+          } catch (e) {
+            if (e instanceof GalatApi && e.status === 404) d = { kuis: null, spesial: null }; // belum ada evaluasi selesai
+            else throw e;
+          }
         } else {
           const [tk, ts] = await Promise.all([kuisTerakhir(idDipilih!), spesialTerakhir(idDipilih!)]);
           const [kuis, spesial] = await Promise.all([muatPembahasan(tk), muatPembahasan(ts)]);

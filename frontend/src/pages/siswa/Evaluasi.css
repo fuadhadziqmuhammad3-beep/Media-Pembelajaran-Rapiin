@@ -1,0 +1,11 @@
+.eval-hal{display:flex;flex-direction:column;gap:18px;flex:1}
+.eval-hal .galat{color:#c0264b;font-size:13px}
+.eval-hal .ringkas h2{font-size:26px;margin-bottom:6px}
+.eval-hal .ringkas p{font-size:14px;line-height:1.5}
+.eval-hal .angka{display:flex;gap:22px;flex-wrap:wrap;margin:14px 0;font-size:12px;font-weight:700;color:var(--mut)}
+.eval-hal .angka b{display:block;font-size:30px;color:var(--ink);line-height:1.1}
+.eval-hal .aksi{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.eval-hal .skor{display:flex;align-items:baseline;gap:8px;margin:6px 0}
+.eval-hal .skor b{font-size:64px;line-height:1}
+.eval-hal .btn:disabled{opacity:.6;cursor:not-allowed}
+.eval-hal .materi-label{font-size:11px;color:var(--mut)}

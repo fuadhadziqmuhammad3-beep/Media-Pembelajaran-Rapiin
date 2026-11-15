@@ -5,4 +5,4 @@
 .isi-anim .kode{margin:0;padding:12px 0;max-height:420px;overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--ink)}
 .isi-anim .kode .baris{display:block;padding:1px 12px;white-space:pre}
 .isi-anim .kode .baris.sorot{background:#ff9fb2;font-weight:700}
-.isi-anim .kode .no{display:inline-block;width:2em;color:var(--mut);user-select:none}
+.isi-anim .kode .no{font-size:12px;font-weight:400;display:inline-block;width:2em;color:var(--mut);user-select:none}
