@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import AxolotlAnim from "./AxolotlAnim";
 import "./KerangkaAuth.css";
 
 interface Props {
@@ -17,7 +16,6 @@ export default function KerangkaAuth({ tab, kampus, kelas = "", children }: Prop
       <section className="kiri">
         <h2>Belajar sorting dengan website interaktif.</h2>
         <p>Empat algoritma, animasi langkah demi langkah, kuis kode C, dan soal deret lepas</p>
-        <AxolotlAnim />
         <i>Web Interaktif&nbsp; 2026 &nbsp; ©</i>
       </section>
       <section className="kanan">

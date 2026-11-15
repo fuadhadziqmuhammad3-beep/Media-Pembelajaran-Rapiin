@@ -69,7 +69,7 @@ export default function KuisHasil() {
           </div>
           <div className="aksi">
             {materi.progres.terbuka.spesial && <Link className="btn red" to={`${dasar}/spesial`}>Lanjut Soal Spesial</Link>}
-            <Link className="btn" to="/pembahasan">Lihat pembahasan</Link>
+            <Link className="btn" to={`/pembahasan?materi=${materi.id_materi}`}>Lihat pembahasan</Link>
             <button type="button" className="btn ghost" style={{ border: "1px solid var(--pink)" }} disabled={memproses} onClick={() => void ulangi()}>
               {memproses ? "Memproses..." : "Ulangi kuis"}
             </button>

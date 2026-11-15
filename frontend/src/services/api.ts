@@ -1,4 +1,4 @@
-import type { AuthResp, ErrorResp, JawabKuisInput, JawabKuisResp, LoginInput, LupaPasswordInput, MateriBerProgres, MeResp, PesanResp, Progres, RegisterInput, ResetPasswordInput, RingkasanProgres, SesiResp, SesiTerakhirResp, SimulasiInput, SimulasiResp } from "../types/api";
+import type { AuthResp, ErrorResp, JawabKuisInput, LangkahInput, LangkahResp, PembahasanResp, PetunjukResp, JawabKuisResp, LoginInput, LupaPasswordInput, MateriBerProgres, MeResp, PesanResp, Progres, RegisterInput, ResetPasswordInput, RingkasanProgres, SesiResp, SesiTerakhirResp, SimulasiInput, SimulasiResp } from "../types/api";
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8080";
 const KUNCI_TOKEN = "rapiin_token";
@@ -85,3 +85,18 @@ export const mulaiKuis = (idMateri: number) => panggil<SesiResp>("POST", `/api/m
 export const detailSesi = (idSesi: number) => panggil<SesiResp>("GET", `/api/sesi/${idSesi}`);
 export const jawabKuis = (idSesi: number, idSoal: number, input: JawabKuisInput) =>
   panggil<JawabKuisResp>("POST", `/api/sesi/${idSesi}/soal/${idSoal}/jawab`, input);
+
+// ───────── Soal Spesial (drag_drop) ─────────
+export const spesialTerakhir = (idMateri: number) => panggil<SesiTerakhirResp>("GET", `/api/materi/${idMateri}/spesial/terakhir`);
+/** 201 = sesi baru, 200 = melanjutkan. 404 bila materi belum punya soal spesial. */
+export const mulaiSpesial = (idMateri: number) => panggil<SesiResp>("POST", `/api/materi/${idMateri}/spesial/mulai`);
+export const langkahSpesial = (idSesi: number, idSoal: number, input: LangkahInput) =>
+  panggil<LangkahResp>("POST", `/api/sesi/${idSesi}/soal/${idSoal}/langkah`, input);
+/** Setiap pemanggilan menambah jumlah petunjuk (potong 5 poin). */
+export const petunjukSpesial = (idSesi: number, idSoal: number) =>
+  panggil<PetunjukResp>("POST", `/api/sesi/${idSesi}/soal/${idSoal}/petunjuk`);
+
+// ───────── Pembahasan ─────────
+export const pembahasanSesi = (idSesi: number) => panggil<PembahasanResp>("GET", `/api/sesi/${idSesi}/pembahasan`);
+/** [BELUM TERVERIFIKASI bentuk responsnya: diasumsikan sama dengan kuis/terakhir; dicek saat halaman Evaluasi dibuat] */
+export const evaluasiTerakhir = () => panggil<SesiTerakhirResp>("GET", "/api/evaluasi/terakhir");

@@ -1,0 +1,34 @@
+.sp-hal .petunjuk h2{font-size:24px;margin-bottom:6px}
+.sp-hal .petunjuk p{font-size:14px;line-height:1.5}
+.sp-hal .petunjuk p+p{margin-top:6px}
+.sp-hal .pilih{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sp-hal .pilih button{border:1px solid var(--pink);background:#fff;border-radius:99px;padding:6px 14px;font-size:12px;font-weight:700;color:var(--ink);cursor:pointer}
+.sp-hal .pilih button.on{background:var(--pink);color:#fff}
+.sp-hal .pilih button.benar{border-color:#1a7a2e}
+.sp-hal .pilih button.gagal{border-color:#c0264b;text-decoration:line-through}
+.sp-hal .isi-spesial{border-radius:28px;padding:26px 30px;min-height:380px}
+.sp-hal .panel{display:flex;flex-direction:column;gap:14px;width:440px;max-width:100%}
+.sp-hal .info{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--mut)}
+.sp-hal .tiles{display:flex;gap:10px;flex-wrap:wrap;min-height:46px}
+.sp-hal .tiles button{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:18px;font-weight:800;box-shadow:0 3px 5px #0003;background:var(--pink);border:1px solid var(--red);color:var(--ink);cursor:pointer;padding:0}
+.sp-hal .tiles button.pasang{background:var(--red);color:#fff}
+.sp-hal .tiles button.dipilih{outline:3px solid var(--ink)}
+.sp-hal .tiles button.habis{background:#eee;border-color:#ccc;color:#aaa;box-shadow:none}
+.sp-hal .tiles button:disabled{cursor:default}
+.sp-hal .tiles button.depan:not(:disabled){outline:3px solid var(--red);outline-offset:2px}
+.sp-hal .baris{display:flex;flex-direction:column;gap:6px}
+.sp-hal .slot{display:flex;gap:10px;flex-wrap:wrap}
+.sp-hal .slot i{width:46px;height:46px;border-radius:14px;border:2px dashed var(--red);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:18px}
+.sp-hal .slot i.isi{background:var(--mint);border-style:solid;border-color:var(--mint)}
+.sp-hal .msg.ok{background:#b9f0d9}
+.sp-hal .msg.info{background:#ffe9a8}
+.sp-hal .msg b{display:block;margin-bottom:2px}
+.sp-hal .aksi2{display:flex;gap:10px;flex-wrap:wrap}
+.sp-hal .aksi2 .btn:disabled{opacity:.5;cursor:not-allowed}
+.sp-hal .kode{margin:0;padding:12px 0;max-height:420px;overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--ink)}
+.sp-hal .kode .baris{display:block;padding:1px 12px;white-space:pre}
+.sp-hal .kode .no{display:inline-block;width:2em;color:var(--mut);user-select:none}
+.sp-hal .hasil-sp h2{font-size:28px}
+.sp-hal .hasil-sp .skor{display:flex;align-items:baseline;gap:8px;margin:6px 0}
+.sp-hal .hasil-sp .skor b{font-size:64px;line-height:1}
+.sp-hal .hasil-sp .aksi{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}

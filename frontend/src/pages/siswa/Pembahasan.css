@@ -1,0 +1,16 @@
+.bahas-hal{display:flex;flex-direction:column;gap:18px;flex:1}
+.bahas-hal .tabs{display:flex;gap:8px;flex-wrap:wrap}
+.bahas-hal .tabs button{border:1px solid var(--pink);background:#fff;border-radius:12px;padding:8px 18px;font-size:12px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 3px 6px #0003}
+.bahas-hal .tabs button.on{background:var(--pink);color:#fff}
+.bahas-hal h2.bagian{font-size:22px}
+.bahas-hal .galat{color:#c0264b;font-size:13px}
+.bahas-hal .soal-bahas{display:flex;flex-direction:column;gap:12px}
+.bahas-hal .soal-bahas .no{font-weight:800;font-size:18px;margin-right:8px}
+.bahas-hal .status{font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;background:#ffd1da;color:#c0264b}
+.bahas-hal .status.benar{background:#b9f0d9;color:#1a7a2e}
+.bahas-hal .materi-label{font-size:11px;color:var(--mut);margin-left:8px}
+.bahas-hal .kode-kunci{margin:0;padding:14px 18px;color:#ffe3ea;font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.7;overflow:auto;white-space:pre}
+.bahas-hal .jawabanmu{font-size:12px;color:var(--mut)}
+.bahas-hal .jawabanmu b{color:var(--ink)}
+.bahas-hal .bahas{background:#ff9fb2;border-radius:16px;padding:14px 18px;font-size:14px;line-height:1.5}
+.bahas-hal .gambar{max-width:100%;border-radius:12px}

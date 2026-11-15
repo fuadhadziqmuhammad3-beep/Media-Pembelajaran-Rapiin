@@ -1,7 +1,7 @@
 .auth{display:grid;grid-template-columns:42.5% 1fr;min-height:100vh}
 .kiri{background:linear-gradient(200deg,#5a2338 45%,#b32d55);padding:0 98px;display:flex;flex-direction:column;justify-content:center;position:relative;color:#fff}
 .kiri h2{font-size:32px;font-weight:800;line-height:1.25;max-width:260px;margin-bottom:12px}
-.kiri p{color:#E8B8C8;font-size:13px;max-width:370px;margin-bottom:360px}
+.kiri p{color:#4a1d2e;font-size:13px;max-width:370px}
 .kiri i,.kampus{position:absolute;bottom:28px;font-size:20px;color:#4a1d2e}
 .kiri i{left:64px}.kampus{right:56px;color:#6b3a4b}
 .kanan{background:#ffa3b1;display:grid;place-items:center;position:relative}
@@ -20,11 +20,3 @@
 .kartu .err{color:red;font-size:12px;margin-top:6px}
 .kartu .ok{color:#1a7a2e;font-size:13px;margin-top:12px}
 .kartu button.utama:disabled{opacity:.6;cursor:not-allowed}
-.axolotl-anim {
-  width: 340px;
-  height: 340px;
-  object-fit: contain;
-  position: absolute;
-  left: 40px;
-  bottom: 70px;
-}

@@ -11,6 +11,8 @@ import Beranda from "./pages/siswa/Beranda";
 import Kuis from "./pages/siswa/Kuis";
 import KuisHasil from "./pages/siswa/KuisHasil";
 import Materi from "./pages/siswa/Materi";
+import Pembahasan from "./pages/siswa/Pembahasan";
+import SoalSpesial from "./pages/siswa/SoalSpesial";
 
 export default function App() {
   return (
@@ -30,9 +32,9 @@ export default function App() {
           <Route path="/materi/:id/kuis" element={<Kuis />} />
           <Route path="/materi/:id/kuis/hasil" element={<KuisHasil />} />
           {/* Sementara, diganti di langkah berikutnya */}
-          <Route path="/materi/:id/spesial" element={<HalamanSementara judul="Soal Spesial (menyusul)" />} />
+          <Route path="/materi/:id/spesial" element={<SoalSpesial />} />
           <Route path="/evaluasi" element={<HalamanSementara judul="Evaluasi (menyusul)" />} />
-          <Route path="/pembahasan" element={<HalamanSementara judul="Pembahasan (menyusul)" />} />
+          <Route path="/pembahasan" element={<Pembahasan />} />
         </Route>
       </Route>
 

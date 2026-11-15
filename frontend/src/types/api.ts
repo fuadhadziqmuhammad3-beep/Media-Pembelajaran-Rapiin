@@ -205,11 +205,12 @@ export interface Petunjuk {
   penjelasan: string;
   jumlah_petunjuk: number;
   poin_sekarang: number;
+  sisi?: "kiri" | "kanan";
 }
 export interface PetunjukResp { petunjuk: Petunjuk }
 
 // Simulasi animasi: POST /api/algoritma/:nama/simulasi (terverifikasi dari handler SimulasiAlgoritma:
-// data 2–12 angka, tiap angka -999..999; saat ini hanya bubble_sort yang punya mesin, lainnya membalas 501).
+// data 2–12 angka, tiap angka -999..999; keempat algoritma sudah punya mesin).
 export interface SimulasiInput { data: number[]; arah: ArahUrutan }
 export interface LangkahSimulasi {
   aksi: AksiLangkah;
@@ -219,8 +220,11 @@ export interface LangkahSimulasi {
   penjelasan: string;
   baris_kode: number[]; // nomor baris Kode C yang disorot (mulai 1)
   susunan_sesudah: number[];
-  sisi?: "kiri" | "kanan";      // [BELUM TERVERIFIKASI] khusus merge
-  merge?: MergeInfo;            // [BELUM TERVERIFIKASI] khusus merge
+  // Khusus merge sort (terverifikasi dari algoritma/mesin.go; i = posisi depan di kiri, j = di kanan)
+  sisi?: "kiri" | "kanan";
+  kiri?: number[];
+  kanan?: number[];
+  hasil?: number[];
 }
 export interface SimulasiResp {
   algoritma: string;
