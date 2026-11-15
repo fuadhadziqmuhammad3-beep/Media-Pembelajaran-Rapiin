@@ -1,0 +1,8 @@
+.hasil-kuis{display:flex;flex-direction:column;gap:10px}
+.hasil-kuis .skor{display:flex;align-items:flex-end;gap:6px}
+.hasil-kuis .skor b{font-size:110px;line-height:.9;font-weight:800}
+.hasil-kuis .skor span{font-size:26px;font-weight:700;margin-bottom:6px}
+.hasil-kuis .bar{width:340px;max-width:100%;margin:26px 0 22px}
+.hasil-kuis .bar s{height:5px}
+.hasil-kuis .bar s.sel{background:var(--red)}
+.hasil-kuis .aksi{display:flex;gap:14px;flex-wrap:wrap}

@@ -8,6 +8,8 @@ import Masuk from "./pages/publik/Masuk";
 import ResetPassword from "./pages/publik/ResetPassword";
 import Animasi from "./pages/siswa/Animasi";
 import Beranda from "./pages/siswa/Beranda";
+import Kuis from "./pages/siswa/Kuis";
+import KuisHasil from "./pages/siswa/KuisHasil";
 import Materi from "./pages/siswa/Materi";
 
 export default function App() {
@@ -25,8 +27,9 @@ export default function App() {
           <Route path="/" element={<Beranda />} />
           <Route path="/materi/:id" element={<Materi />} />
           <Route path="/materi/:id/animasi" element={<Animasi />} />
+          <Route path="/materi/:id/kuis" element={<Kuis />} />
+          <Route path="/materi/:id/kuis/hasil" element={<KuisHasil />} />
           {/* Sementara, diganti di langkah berikutnya */}
-          <Route path="/materi/:id/kuis" element={<HalamanSementara judul="Kuis (menyusul)" />} />
           <Route path="/materi/:id/spesial" element={<HalamanSementara judul="Soal Spesial (menyusul)" />} />
           <Route path="/evaluasi" element={<HalamanSementara judul="Evaluasi (menyusul)" />} />
           <Route path="/pembahasan" element={<HalamanSementara judul="Pembahasan (menyusul)" />} />

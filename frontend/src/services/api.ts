@@ -1,4 +1,4 @@
-import type { AuthResp, ErrorResp, LoginInput, LupaPasswordInput, MateriBerProgres, MeResp, PesanResp, Progres, RegisterInput, ResetPasswordInput, RingkasanProgres, SimulasiInput, SimulasiResp } from "../types/api";
+import type { AuthResp, ErrorResp, JawabKuisInput, JawabKuisResp, LoginInput, LupaPasswordInput, MateriBerProgres, MeResp, PesanResp, Progres, RegisterInput, ResetPasswordInput, RingkasanProgres, SesiResp, SesiTerakhirResp, SimulasiInput, SimulasiResp } from "../types/api";
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8080";
 const KUNCI_TOKEN = "rapiin_token";
@@ -77,3 +77,11 @@ export const tandaiTahap = (id: number, tahap: "materi" | "animasi") =>
   panggil<{ progres: Progres }>("POST", `/api/materi/${id}/progres/${tahap}`);
 export const simulasi = (algoritma: string, input: SimulasiInput) =>
   panggil<SimulasiResp>("POST", `/api/algoritma/${algoritma}/simulasi`, input);
+
+// ───────── Kuis (fill_blank) ─────────
+export const kuisTerakhir = (idMateri: number) => panggil<SesiTerakhirResp>("GET", `/api/materi/${idMateri}/kuis/terakhir`);
+/** 201 = sesi baru, 200 = melanjutkan sesi yang masih berlangsung. */
+export const mulaiKuis = (idMateri: number) => panggil<SesiResp>("POST", `/api/materi/${idMateri}/kuis/mulai`);
+export const detailSesi = (idSesi: number) => panggil<SesiResp>("GET", `/api/sesi/${idSesi}`);
+export const jawabKuis = (idSesi: number, idSoal: number, input: JawabKuisInput) =>
+  panggil<JawabKuisResp>("POST", `/api/sesi/${idSesi}/soal/${idSoal}/jawab`, input);

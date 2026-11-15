@@ -1,0 +1,6 @@
+.kuis-soal{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.kuis-soal h2{font-size:26px}
+.kuis-aksi{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.kuis-status{font-size:13px;font-weight:700}
+.kuis-status.benar{color:#1a7a2e}
+.kuis-status.salah{color:#c0264b}
