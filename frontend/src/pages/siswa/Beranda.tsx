@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { useDataSiswa } from "../../components/dataSiswa";
 import type { Progres } from "../../types/api";
+import AxolotlAnim from "../../components/AxolotlAnim";
+import AnimasiSortingMini from "../../components/AnimasiSortingMini";
 import "./Beranda.css";
 
 const FILTER = ["Semua", "Berjalan", "Selesai"] as const;
@@ -35,9 +37,12 @@ export default function Beranda() {
           <span className="chip">{ringkasan.tahap_selesai} dari {ringkasan.tahap_total} tahap selesai</span>
           <Link className="sub lihat" to="/pembahasan">Lihat pembahasan →</Link>
         </div>
-        <div className="card anim-card" aria-hidden="true">
-          <div className="tiles">{[5, 1, 3, 12].map((n) => <b key={n}>{n}</b>)}</div>
+        <div className="card anim-card">
+        <div className="anim-row">
+          <AxolotlAnim size={100} />
+            <AnimasiSortingMini />
         </div>
+      </div>
       </div>
 
       <h2 style={{ color: "#000" }}>Materi</h2>

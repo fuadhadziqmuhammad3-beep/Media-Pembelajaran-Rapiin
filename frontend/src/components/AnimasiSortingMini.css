@@ -1,0 +1,23 @@
+.mini-sort {
+  position: relative;
+  height: 40px;
+  margin-top: 8px;
+}
+.mini-sort-box {
+  position: absolute;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #FF9DB1;
+  color: #5A1F36;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #5A1F36;
+  border-bottom-width: 4px;
+  /* ini yang bikin pergeserannya halus setiap kali posisinya berubah */
+  transition: transform 0.5s cubic-bezier(.3, .8, .3, 1);
+}
