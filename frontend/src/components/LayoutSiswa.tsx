@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
-import { ArrowDownToLine, BarChart3, Bookmark, Expand, Folder, HelpCircle, Home, LogOut, Move, Star, Target, Trophy } from "lucide-react";
+import { ArrowDownToLine, BarChart3, Bookmark, Expand, Folder, HelpCircle, Home, KeyRound, LogOut, Move, Star, Target, Trophy } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { daftarMateri, GalatApi, ringkasanProgres } from "../services/api";
@@ -73,6 +73,7 @@ export default function LayoutSiswa() {
             ? <NavLink to="/evaluasi" className={aktif}><Trophy size={18} />Evaluasi</NavLink>
             : <a aria-disabled="true" title="Selesaikan satu materi sampai Soal Spesial untuk membuka evaluasi"><Trophy size={18} />Evaluasi</a>}
           <NavLink to="/pembahasan" className={aktif}><Bookmark size={18} />Pembahasan</NavLink>
+          <NavLink to="/akun" className={aktif}><KeyRound size={18} />Ganti Kata Sandi</NavLink>
         </nav>
         <p className="lbl" style={{ marginTop: 70 }}>Materi</p>
         <nav className="nav">

@@ -1,11 +1,17 @@
-import { Navigate, Route, Routes } from "react-router-dom";
-import HalamanSementara from "./components/HalamanSementara";
+import { Route, Routes } from "react-router-dom";
+import LayoutAdmin from "./components/LayoutAdmin";
 import LayoutSiswa from "./components/LayoutSiswa";
 import RuteLindung from "./components/RuteLindung";
+import NotFound from "./pages/NotFound";
 import Daftar from "./pages/publik/Daftar";
 import LupaPassword from "./pages/publik/LupaPassword";
 import Masuk from "./pages/publik/Masuk";
 import ResetPassword from "./pages/publik/ResetPassword";
+import AdminBankSoal from "./pages/admin/AdminBankSoal";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminMateri from "./pages/admin/AdminMateri";
+import AdminPengguna from "./pages/admin/AdminPengguna";
+import AdminPenggunaDetail from "./pages/admin/AdminPenggunaDetail";
 import Animasi from "./pages/siswa/Animasi";
 import Beranda from "./pages/siswa/Beranda";
 import Evaluasi from "./pages/siswa/Evaluasi";
@@ -13,6 +19,8 @@ import Kuis from "./pages/siswa/Kuis";
 import KuisHasil from "./pages/siswa/KuisHasil";
 import Materi from "./pages/siswa/Materi";
 import Pembahasan from "./pages/siswa/Pembahasan";
+import GantiPasswordSiswa from "./pages/siswa/GantiPassword";
+import GantiPasswordAdmin from "./pages/admin/GantiPassword";
 import SoalSpesial from "./pages/siswa/SoalSpesial";
 
 export default function App() {
@@ -36,15 +44,24 @@ export default function App() {
           <Route path="/materi/:id/spesial" element={<SoalSpesial />} />
           <Route path="/evaluasi" element={<Evaluasi />} />
           <Route path="/pembahasan" element={<Pembahasan />} />
+          <Route path="/akun" element={<GantiPasswordSiswa />} />
         </Route>
       </Route>
 
-      {/* Admin (sementara, diganti di langkah berikutnya) */}
+      {/* Admin */}
       <Route element={<RuteLindung peran="admin" />}>
-        <Route path="/admin" element={<HalamanSementara judul="Dashboard admin" />} />
+        <Route element={<LayoutAdmin />}>
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin/pengguna" element={<AdminPengguna />} />
+          <Route path="/admin/pengguna/:id" element={<AdminPenggunaDetail />} />
+          {/* Sementara, diganti di langkah berikutnya */}
+          <Route path="/admin/materi" element={<AdminMateri />} />
+          <Route path="/admin/bank-soal" element={<AdminBankSoal />} />
+          <Route path="/admin/akun" element={<GantiPasswordAdmin />} />
+        </Route>
       </Route>
 
-      <Route path="*" element={<Navigate to="/masuk" replace />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }

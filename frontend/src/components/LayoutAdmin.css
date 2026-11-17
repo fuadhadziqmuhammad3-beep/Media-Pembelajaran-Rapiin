@@ -1,0 +1,3 @@
+/* Email panjang tidak boleh keluar dari sidebar (dipakai juga oleh sidebar siswa lewat kelas yang sama) */
+.side .who > div{min-width:0}
+.side .who .mail{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

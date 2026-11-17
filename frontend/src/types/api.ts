@@ -401,8 +401,7 @@ export interface AktivitasDashboard {
   aktivitas_terakhir: ISOWaktu;
 }
 // GET /api/admin/dashboard (terverifikasi dari admin_dashboard.go).
-// Catatan: tipe angka pasti `rata_rata_progres` dan `rata_rata_skor_evaluasi` (bulat atau desimal, bisa null)
-// belum dicek di kode; bila perlu cek variabel rataProgres dan rataEvaluasi.
+// rata_rata_progres = bilangan bulat (persen); rata_rata_skor_evaluasi = persen 1 desimal atau null bila belum ada yang mengerjakan.
 export interface DashboardResp {
   ringkasan: {
     total_siswa: number;
@@ -411,7 +410,7 @@ export interface DashboardResp {
     rata_rata_progres: number;
     selesai_semua_materi: number;
     siswa_mengerjakan_evaluasi: number;
-    rata_rata_skor_evaluasi: number;
+    rata_rata_skor_evaluasi: number | null;
   };
   progres_per_materi: RekapMateriDashboard[];
   aktivitas_terbaru: AktivitasDashboard[];
