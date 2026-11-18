@@ -1,0 +1,5 @@
+.kk-latar{position:fixed;inset:0;background:#4a1d2e99;display:grid;place-items:center;z-index:50;padding:16px}
+.kk-kotak{background:#fff0f2;border:1px solid var(--pink);border-radius:20px;padding:24px 28px;max-width:420px;width:100%;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 30px #0004}
+.kk-kotak h2{display:flex;align-items:center;gap:10px;font-size:20px;color:var(--ink)}
+.kk-kotak p{font-size:14px;line-height:1.5;color:var(--mut)}
+.kk-aksi{display:flex;gap:12px;margin-top:4px}

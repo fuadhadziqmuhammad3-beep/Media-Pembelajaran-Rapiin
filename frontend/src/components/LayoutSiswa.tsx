@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { ArrowDownToLine, BarChart3, Bookmark, Expand, Folder, HelpCircle, Home, KeyRound, LogOut, Move, Star, Target, Trophy } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
@@ -7,6 +7,8 @@ import { daftarMateri, GalatApi, ringkasanProgres } from "../services/api";
 import type { MateriBerProgres, RingkasanProgres } from "../types/api";
 import type { DataSiswa } from "./dataSiswa";
 import "./LayoutSiswa.css";
+import KonfirmasiKeluar from "./KonfirmasiKeluar";
+import "./Rail.css";
 
 const IKON: Record<string, LucideIcon> = {
   bubble_sort: BarChart3,
@@ -20,6 +22,7 @@ const aktif = ({ isActive }: { isActive: boolean }) => (isActive ? "on" : "");
 export default function LayoutSiswa() {
   const { sesi, keluar } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [materi, setMateri] = useState<MateriBerProgres[] | null>(null);
   const [ringkasan, setRingkasan] = useState<RingkasanProgres | null>(null);
   const [galat, setGalat] = useState("");
@@ -43,6 +46,12 @@ export default function LayoutSiswa() {
   const email = sesi?.akun.email ?? "";
   const evaluasiTerbuka = ringkasan?.evaluasi_terbuka ?? false;
 
+  // Ikon Materi di rel: menuju materi pertama, menyala selama siswa berada di halaman materi mana pun.
+  const materiPertama = materi?.[0]?.id_materi;
+  const diMateri = pathname.startsWith("/materi");
+
+  const [tanyaKeluar, setTanyaKeluar] = useState(false);
+
   function keluarAkun() {
     keluar();
     navigate("/masuk", { replace: true });
@@ -53,9 +62,15 @@ export default function LayoutSiswa() {
       <aside className="rail">
         <span className="logo">Logo</span>
         <NavLink to="/" end className={aktif} aria-label="Beranda"><Home /></NavLink>
+        <NavLink
+          to={materiPertama ? `/materi/${materiPertama}` : "/"}
+          className={diMateri ? "on" : ""}
+          aria-label="Materi"
+        ><BarChart3 /></NavLink>
         <NavLink to="/evaluasi" className={aktif} aria-label="Evaluasi"><Trophy /></NavLink>
         <NavLink to="/pembahasan" className={aktif} aria-label="Pembahasan"><Bookmark /></NavLink>
-        <button type="button" className="out" onClick={keluarAkun} aria-label="Keluar"><LogOut size={32} /></button>
+        <NavLink to="/akun" className={aktif} aria-label="Ganti kata sandi"><KeyRound /></NavLink>
+        <button type="button" className="out" onClick={() => setTanyaKeluar(true)} aria-label="Keluar"><LogOut size={32} /></button>
       </aside>
 
       <aside className="side">
@@ -73,7 +88,6 @@ export default function LayoutSiswa() {
             ? <NavLink to="/evaluasi" className={aktif}><Trophy size={18} />Evaluasi</NavLink>
             : <a aria-disabled="true" title="Selesaikan satu materi sampai Soal Spesial untuk membuka evaluasi"><Trophy size={18} />Evaluasi</a>}
           <NavLink to="/pembahasan" className={aktif}><Bookmark size={18} />Pembahasan</NavLink>
-          <NavLink to="/akun" className={aktif}><KeyRound size={18} />Ganti Kata Sandi</NavLink>
         </nav>
         <p className="lbl" style={{ marginTop: 70 }}>Materi</p>
         <nav className="nav">
@@ -109,6 +123,8 @@ export default function LayoutSiswa() {
           <Outlet context={{ materi, ringkasan, muatUlang } satisfies DataSiswa} />
         )}
       </main>
+
+      {tanyaKeluar && <KonfirmasiKeluar onYa={keluarAkun} onBatal={() => setTanyaKeluar(false)} />}
     </div>
   );
 }

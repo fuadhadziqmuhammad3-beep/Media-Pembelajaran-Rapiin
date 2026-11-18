@@ -6,6 +6,8 @@ import { useAuth } from "../context/AuthContext";
 import { daftarMateriAdmin, daftarPengguna } from "../services/api";
 import type { Materi } from "../types/api";
 import "./LayoutAdmin.css";
+import KonfirmasiKeluar from "./KonfirmasiKeluar";
+import "./Rail.css";
 
 const IKON: Record<string, LucideIcon> = {
   bubble_sort: BarChart3,
@@ -31,6 +33,8 @@ export default function LayoutAdmin() {
     daftarPengguna(1, "").then((r) => setJumlahSiswa(r.total)).catch(() => undefined);
   }, []);
 
+  const [tanyaKeluar, setTanyaKeluar] = useState(false);
+
   function keluarAkun() {
     keluar();
     navigate("/masuk", { replace: true });
@@ -48,7 +52,8 @@ export default function LayoutAdmin() {
         <NavLink to="/admin" end className={aktif} aria-label="Dashboard"><Home /></NavLink>
         <NavLink to="/admin/pengguna" className={aktif} aria-label="Pengguna"><User /></NavLink>
         <NavLink to="/admin/bank-soal" className={aktif} aria-label="Bank Soal"><Bookmark /></NavLink>
-        <button type="button" className="out" onClick={keluarAkun} aria-label="Keluar"><LogOut size={32} /></button>
+        <NavLink to="/admin/akun" className={aktif} aria-label="Ganti kata sandi"><KeyRound /></NavLink>
+        <button type="button" className="out" onClick={() => setTanyaKeluar(true)} aria-label="Keluar"><LogOut size={32} /></button>
       </aside>
 
       <aside className="side">
@@ -69,7 +74,6 @@ export default function LayoutAdmin() {
           </NavLink>
           <NavLink to="/admin/materi" className={aktif}><FolderOpen size={18} />Materi</NavLink>
           <NavLink to="/admin/bank-soal" end className={() => (diBankSoal ? "on" : "")}><FileText size={18} />Bank Soal</NavLink>
-          <NavLink to="/admin/akun" className={aktif}><KeyRound size={18} />Ganti Kata Sandi</NavLink>
         </nav>
 
         {materi.length > 0 && (
@@ -90,6 +94,8 @@ export default function LayoutAdmin() {
       <main className="main">
         <Outlet />
       </main>
+
+      {tanyaKeluar && <KonfirmasiKeluar onYa={keluarAkun} onBatal={() => setTanyaKeluar(false)} />}
     </div>
   );
 }

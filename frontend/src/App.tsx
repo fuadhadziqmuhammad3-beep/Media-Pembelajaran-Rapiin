@@ -19,8 +19,8 @@ import Kuis from "./pages/siswa/Kuis";
 import KuisHasil from "./pages/siswa/KuisHasil";
 import Materi from "./pages/siswa/Materi";
 import Pembahasan from "./pages/siswa/Pembahasan";
-import GantiPasswordSiswa from "./pages/siswa/GantiPassword";
-import GantiPasswordAdmin from "./pages/admin/GantiPassword";
+import GantiSandiSiswa from "./pages/siswa/GantiSandi";
+import GantiSandiAdmin from "./pages/admin/GantiSandi";
 import SoalSpesial from "./pages/siswa/SoalSpesial";
 
 export default function App() {
@@ -44,7 +44,7 @@ export default function App() {
           <Route path="/materi/:id/spesial" element={<SoalSpesial />} />
           <Route path="/evaluasi" element={<Evaluasi />} />
           <Route path="/pembahasan" element={<Pembahasan />} />
-          <Route path="/akun" element={<GantiPasswordSiswa />} />
+          <Route path="/akun" element={<GantiSandiSiswa />} />
         </Route>
       </Route>
 
@@ -57,7 +57,7 @@ export default function App() {
           {/* Sementara, diganti di langkah berikutnya */}
           <Route path="/admin/materi" element={<AdminMateri />} />
           <Route path="/admin/bank-soal" element={<AdminBankSoal />} />
-          <Route path="/admin/akun" element={<GantiPasswordAdmin />} />
+          <Route path="/admin/akun" element={<GantiSandiAdmin />} />
         </Route>
       </Route>
 

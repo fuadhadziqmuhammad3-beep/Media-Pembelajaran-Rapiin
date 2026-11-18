@@ -50,7 +50,8 @@ export default function AdminPenggunaDetail() {
     setInfo("");
     setSandi("");
     try {
-      setInfo(await kerja());
+      const pesan = await kerja();
+      setInfo(pesan.charAt(0).toUpperCase() + pesan.slice(1));
       await muat();
     } catch (e) {
       setGalat(pesanGalat(e));
@@ -96,6 +97,22 @@ export default function AdminPenggunaDetail() {
 
       {galat && <p className="galat" role="alert">{galat}</p>}
       {info && <p className="ok-pesan">{info}</p>}
+
+      <div className="aksi3">
+        <button type="button" className="btn" disabled={sibuk} onClick={() => {
+          if (window.confirm(`Reset progres ${u.nama}? Semua progres, sesi, dan jawabannya dihapus. Akun tetap ada.`)) {
+            void jalankan(async () => { const r = await resetProgresPengguna(id); return `${r.pesan}. ${r.sesi_dihapus} sesi dihapus.`; });
+          }
+        }}>Reset progres</button>
+        <button type="button" className="btn" disabled={sibuk} onClick={() => { setSandi(""); setBukaSandi(true); }}>Reset Kata Sandi Pengguna</button>
+        <button type="button" className={u.is_aktif ? "btn blokir" : "btn red"} disabled={sibuk} onClick={() => {
+          const aksi = u.is_aktif ? "Blokir" : "Aktifkan kembali";
+          if (window.confirm(`${aksi} akun ${u.nama}?`)) {
+            void jalankan(async () => { const r = await ubahStatusPengguna(id, !u.is_aktif); return r.pengguna.is_aktif ? "Akun diaktifkan." : "Akun diblokir."; });
+          }
+        }}>{u.is_aktif ? "Blokir akun" : "Aktifkan akun"}</button>
+      </div>
+
       {bukaSandi && (
         <div className="panel-sandi">
           {!sandi ? (
@@ -120,21 +137,6 @@ export default function AdminPenggunaDetail() {
           )}
         </div>
       )}
-
-      <div className="aksi3">
-        <button type="button" className="btn" disabled={sibuk} onClick={() => {
-          if (window.confirm(`Reset progres ${u.nama}? Semua progres, sesi, dan jawabannya dihapus. Akun tetap ada.`)) {
-            void jalankan(async () => { const r = await resetProgresPengguna(id); return `${r.pesan}. ${r.sesi_dihapus} sesi dihapus.`; });
-          }
-        }}>Reset progres</button>
-        <button type="button" className="btn" disabled={sibuk} onClick={() => { setSandi(""); setBukaSandi(true); }}>Reset Kata Sandi Pengguna</button>
-        <button type="button" className={u.is_aktif ? "btn blokir" : "btn red"} disabled={sibuk} onClick={() => {
-          const aksi = u.is_aktif ? "Blokir" : "Aktifkan kembali";
-          if (window.confirm(`${aksi} akun ${u.nama}?`)) {
-            void jalankan(async () => { const r = await ubahStatusPengguna(id, !u.is_aktif); return r.pengguna.is_aktif ? "Akun diaktifkan." : "Akun diblokir."; });
-          }
-        }}>{u.is_aktif ? "Blokir akun" : "Aktifkan akun"}</button>
-      </div>
     </div>
   );
 }

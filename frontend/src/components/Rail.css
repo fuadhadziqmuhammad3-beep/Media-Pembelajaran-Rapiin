@@ -1,0 +1,6 @@
+/* Rel ikon kiri: tetap setinggi layar dan menempel saat halaman di-scroll,
+   jadi tombol Keluar selalu terlihat tanpa harus scroll ke bawah. */
+.app .rail{align-self:start;position:sticky;top:23px;height:calc(100vh - 46px);min-height:360px}
+/* Kolom menu di sebelah rel: ikut setinggi layar dan menempel, tidak memanjang sampai dasar halaman.
+   Bila isinya lebih panjang dari layar (daftar materi siswa), kolom ini yang bisa di-scroll sendiri. */
+.app .side{align-self:start;position:sticky;top:23px;height:calc(100vh - 46px);min-height:360px;overflow-y:auto}
