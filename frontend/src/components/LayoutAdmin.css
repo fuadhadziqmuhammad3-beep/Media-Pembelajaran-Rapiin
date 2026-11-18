@@ -1,3 +1,5 @@
 /* Email panjang tidak boleh keluar dari sidebar (dipakai juga oleh sidebar siswa lewat kelas yang sama) */
 .side .who > div{min-width:0}
 .side .who .mail{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Lencana jumlah siswa di menu Pengguna */
+.nav a .jml{margin-left:auto;background:#fff;color:var(--ink);font-size:12px;font-weight:800;min-width:30px;height:30px;padding:0 8px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 5px #0003}

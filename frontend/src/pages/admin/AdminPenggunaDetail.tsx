@@ -13,6 +13,7 @@ export default function AdminPenggunaDetail() {
   const [galat, setGalat] = useState("");
   const [info, setInfo] = useState("");
   const [sandi, setSandi] = useState("");
+  const [bukaSandi, setBukaSandi] = useState(false);
   const [sibuk, setSibuk] = useState(false);
 
   const muat = useCallback(async () => {
@@ -25,6 +26,23 @@ export default function AdminPenggunaDetail() {
   }, [id]);
 
   useEffect(() => { void muat(); }, [muat]);
+
+  function tutupSandi() {
+    setBukaSandi(false);
+    setSandi("");
+  }
+
+  async function salinLaluTutup() {
+    try {
+      await navigator.clipboard.writeText(sandi);
+    } catch {
+      /* clipboard diblokir: kata sandi tetap bisa disalin manual dari kotaknya */
+      setInfo("Tidak bisa menyalin otomatis. Salin kata sandi dari kotak lalu tutup panel.");
+      return;
+    }
+    tutupSandi();
+    setInfo("Kata sandi sementara disalin.");
+  }
 
   async function jalankan(kerja: () => Promise<string>) {
     setSibuk(true);
@@ -78,7 +96,30 @@ export default function AdminPenggunaDetail() {
 
       {galat && <p className="galat" role="alert">{galat}</p>}
       {info && <p className="ok-pesan">{info}</p>}
-      {sandi && <div className="sandi">Kata sandi sementara (hanya tampil sekali, salin sekarang): <code>{sandi}</code></div>}
+      {bukaSandi && (
+        <div className="panel-sandi">
+          {!sandi ? (
+            <>
+              <b>Reset kata sandi pengguna ini?</b>
+              <p>Sistem membuat kata sandi sementara. Kata sandi lamanya tidak berlaku lagi.</p>
+              <div className="aksi3">
+                <button type="button" className="btn red" disabled={sibuk} onClick={() => void jalankan(async () => { const r = await resetPasswordPengguna(id); setSandi(r.password_sementara); return r.pesan; })}>Buat kata sandi sementara</button>
+                <button type="button" className="btn" onClick={tutupSandi}>Batal</button>
+              </div>
+            </>
+          ) : (
+            <>
+              <b>Kata sandi sementara dibuat</b>
+              <p>Hanya tampil sekali. Sampaikan kata sandi ini ke siswa secara pribadi.</p>
+              <code className="kotak-sandi">{sandi}</code>
+              <div className="aksi3">
+                <button type="button" className="btn red" onClick={() => void salinLaluTutup()}>Salin dan selesai</button>
+                <button type="button" className="btn" onClick={tutupSandi}>Tutup</button>
+              </div>
+            </>
+          )}
+        </div>
+      )}
 
       <div className="aksi3">
         <button type="button" className="btn" disabled={sibuk} onClick={() => {
@@ -86,11 +127,7 @@ export default function AdminPenggunaDetail() {
             void jalankan(async () => { const r = await resetProgresPengguna(id); return `${r.pesan}. ${r.sesi_dihapus} sesi dihapus.`; });
           }
         }}>Reset progres</button>
-        <button type="button" className="btn" disabled={sibuk} onClick={() => {
-          if (window.confirm(`Buat kata sandi sementara untuk ${u.nama}? Kata sandi lamanya tidak berlaku lagi.`)) {
-            void jalankan(async () => { const r = await resetPasswordPengguna(id); setSandi(r.password_sementara); return r.pesan; });
-          }
-        }}>Reset kata sandi</button>
+        <button type="button" className="btn" disabled={sibuk} onClick={() => { setSandi(""); setBukaSandi(true); }}>Reset Kata Sandi Pengguna</button>
         <button type="button" className={u.is_aktif ? "btn blokir" : "btn red"} disabled={sibuk} onClick={() => {
           const aksi = u.is_aktif ? "Blokir" : "Aktifkan kembali";
           if (window.confirm(`${aksi} akun ${u.nama}?`)) {

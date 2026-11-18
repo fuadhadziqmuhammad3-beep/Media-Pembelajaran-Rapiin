@@ -1,21 +1,45 @@
-import { Bookmark, FileText, FolderOpen, Home, KeyRound, LogOut, User } from "lucide-react";
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { ArrowDownToLine, BarChart3, Bookmark, Expand, FileText, FolderOpen, Home, KeyRound, LogOut, Star, Target, User } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { daftarMateriAdmin, daftarPengguna } from "../services/api";
+import type { Materi } from "../types/api";
 import "./LayoutAdmin.css";
 
+const IKON: Record<string, LucideIcon> = {
+  bubble_sort: BarChart3,
+  selection_sort: Target,
+  merge_sort: ArrowDownToLine,
+  quick_sort: Expand,
+};
 const aktif = ({ isActive }: { isActive: boolean }) => (isActive ? "on" : "");
 
 /** Kerangka halaman admin: rel ikon, sidebar menu admin, dan area isi (<Outlet/>). */
 export default function LayoutAdmin() {
   const { sesi, keluar } = useAuth();
   const navigate = useNavigate();
+  const lokasi = useLocation();
+  const [materi, setMateri] = useState<Materi[]>([]);
+  const [jumlahSiswa, setJumlahSiswa] = useState<number | null>(null);
   const nama = sesi?.akun.nama ?? "";
   const email = sesi?.akun.email ?? "";
+
+  // Pintasan sidebar bersifat tambahan: kalau gagal dimuat, halaman tetap berfungsi.
+  useEffect(() => {
+    daftarMateriAdmin().then((r) => setMateri(r.data)).catch(() => undefined);
+    daftarPengguna(1, "").then((r) => setJumlahSiswa(r.total)).catch(() => undefined);
+  }, []);
 
   function keluarAkun() {
     keluar();
     navigate("/masuk", { replace: true });
   }
+
+  const diBankSoal = lokasi.pathname === "/admin/bank-soal";
+  const params = new URLSearchParams(lokasi.search);
+  const evaluasiAktif = diBankSoal && params.get("tab") === "evaluasi";
+  const idAktif = diBankSoal && !evaluasiAktif ? Number(params.get("materi")) || materi[0]?.id_materi : undefined;
 
   return (
     <div className="app">
@@ -39,11 +63,28 @@ export default function LayoutAdmin() {
         <p className="lbl">Menu</p>
         <nav className="nav">
           <NavLink to="/admin" end className={aktif}><Home size={18} />Dashboard</NavLink>
-          <NavLink to="/admin/pengguna" className={aktif}><User size={18} />Pengguna</NavLink>
+          <NavLink to="/admin/pengguna" className={aktif}>
+            <User size={18} />Pengguna
+            {jumlahSiswa !== null && <span className="jml" aria-label={`${jumlahSiswa} siswa`}>{jumlahSiswa}</span>}
+          </NavLink>
           <NavLink to="/admin/materi" className={aktif}><FolderOpen size={18} />Materi</NavLink>
-          <NavLink to="/admin/bank-soal" className={aktif}><FileText size={18} />Bank Soal</NavLink>
+          <NavLink to="/admin/bank-soal" end className={() => (diBankSoal ? "on" : "")}><FileText size={18} />Bank Soal</NavLink>
           <NavLink to="/admin/akun" className={aktif}><KeyRound size={18} />Ganti Kata Sandi</NavLink>
         </nav>
+
+        {materi.length > 0 && (
+          <>
+            <hr />
+            <p className="lbl">Bank soal per materi</p>
+            <nav className="nav">
+              {materi.map((m) => {
+                const Ikon = IKON[m.algoritma] ?? FolderOpen;
+                return <Link key={m.id_materi} to={`/admin/bank-soal?materi=${m.id_materi}`} className={idAktif === m.id_materi ? "on" : ""}><Ikon size={18} />{m.judul}</Link>;
+              })}
+              <Link to="/admin/bank-soal?tab=evaluasi" className={evaluasiAktif ? "on" : ""}><Star size={18} />Evaluasi Akhir</Link>
+            </nav>
+          </>
+        )}
       </aside>
 
       <main className="main">
