@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useDataSiswa } from "../../components/dataSiswa";
 import KodeIsian from "../../components/KodeIsian";
+import MaskotKuis from "../../components/MaskotKuis";
+import { useMaskotKuis } from "../../components/useMaskotKuis";
 import { jawabKuis, mulaiEvaluasi, pesanGalat, statusEvaluasi } from "../../services/api";
 import type { Sesi, SoalUser, StatusEvaluasi } from "../../types/api";
 import "./Kuis.css";
@@ -24,6 +26,7 @@ export default function Evaluasi() {
   const [kirim, setKirim] = useState<number | null>(null);
   const [memulai, setMemulai] = useState(false);
   const [galat, setGalat] = useState("");
+  const maskot = useMaskotKuis();
 
   const muatStatus = useCallback(async () => {
     setStatus(await statusEvaluasi());
@@ -74,6 +77,7 @@ export default function Evaluasi() {
           ? { ...x, status: hasil.status, jumlah_salah: hasil.jumlah_salah, sisa_kesempatan: hasil.sisa_kesempatan, jawaban_terakhir: isi }
           : x),
       });
+        maskot.tampilkan(hasil.status === "benar" ? "benar" : "salah");
       if (hasil.sesi_selesai) {
         setSesi(null);
         await muatUlang();
@@ -146,6 +150,7 @@ export default function Evaluasi() {
           </div>
         );
       })}
+      <MaskotKuis status={maskot.status} pemicu={maskot.pemicu} />
     </div>
   );
 }

@@ -1,0 +1,56 @@
+.maskot-kuis {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none; /* supaya tidak menghalangi klik tombol */
+}
+
+.maskot-kuis__img {
+  width: 160px;
+  height: auto;
+}
+
+.maskot-kuis__teks {
+  margin: 4px 0 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Benar: muncul memantul */
+.maskot-kuis__img--benar {
+  animation: maskot-pop 0.6s ease-out;
+}
+
+@keyframes maskot-pop {
+  0%   { transform: scale(0) translateY(40px); opacity: 0; }
+  60%  { transform: scale(1.15) translateY(-10px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); }
+}
+
+/* Salah: muncul lalu bergetar */
+.maskot-kuis__img--salah {
+  animation: maskot-geter 0.6s ease-in-out;
+}
+
+@keyframes maskot-geter {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-8px); }
+  80% { transform: translateX(8px); }
+}
+
+@media (max-width: 600px) {
+  .maskot-kuis__img { width: 110px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maskot-kuis__img { animation: none; }
+}

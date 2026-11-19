@@ -3,6 +3,8 @@ import { Link, Navigate } from "react-router-dom";
 import { useDataSiswa } from "../../components/dataSiswa";
 import KerangkaMateri from "../../components/KerangkaMateri";
 import { useMateriIni } from "../../components/useMateriIni";
+import MaskotKuis from "../../components/MaskotKuis";
+import { useMaskotKuis } from "../../components/useMaskotKuis";
 import { detailSesi, langkahSpesial, mulaiSpesial, pesanGalat, petunjukSpesial, spesialTerakhir } from "../../services/api";
 import type { LangkahInput, Petunjuk, Sesi, SesiRingkas, SoalUser } from "../../types/api";
 import "./SoalSpesial.css";
@@ -27,6 +29,7 @@ export default function SoalSpesial() {
   const [sibuk, setSibuk] = useState(false);
   const [galat, setGalat] = useState("");
   const [putaran, setPutaran] = useState(0); // naik = muat ulang dari server (ulangi)
+  const maskot = useMaskotKuis();
 
   const id = materi?.id_materi;
   const terbuka = materi?.progres.terbuka.spesial ?? false;
@@ -100,6 +103,9 @@ export default function SoalSpesial() {
       if (h.status === "gagal") judul = "Kesempatan habis.";
       const p: Pesan = { jenis: h.diterima ? "ok" : "salah", judul, teks: h.penjelasan.replace(/^Belum tepat\.\s*/, "") };
       setPesan((m) => ({ ...m, [q.id_soal]: p }));
+      if (h.status === "benar") maskot.tampilkan("benar");
+      else if (!h.diterima || h.status === "gagal") maskot.tampilkan("salah");
+
       if (h.sesi_selesai) {
         await muatUlang();
         const t = await spesialTerakhir(materi!.id_materi);
@@ -266,6 +272,7 @@ export default function SoalSpesial() {
             </div>
           </>
         )}
+        <MaskotKuis status={maskot.status} pemicu={maskot.pemicu} />
       </div>
     </KerangkaMateri>
   );

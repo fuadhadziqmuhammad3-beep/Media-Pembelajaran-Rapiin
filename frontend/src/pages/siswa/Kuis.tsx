@@ -4,6 +4,8 @@ import { useDataSiswa } from "../../components/dataSiswa";
 import KerangkaMateri from "../../components/KerangkaMateri";
 import KodeIsian from "../../components/KodeIsian";
 import { useMateriIni } from "../../components/useMateriIni";
+import MaskotKuis from "../../components/MaskotKuis";
+import { useMaskotKuis } from "../../components/useMaskotKuis";
 import { detailSesi, jawabKuis, kuisTerakhir, mulaiKuis, pesanGalat } from "../../services/api";
 import type { Sesi, SoalUser } from "../../types/api";
 import "./Kuis.css";
@@ -26,6 +28,7 @@ export default function Kuis() {
   const [pesan, setPesan] = useState<Record<number, string>>({});
   const [kirim, setKirim] = useState<number | null>(null);
   const [galat, setGalat] = useState("");
+  const maskot = useMaskotKuis();
 
   const id = materi?.id_materi;
   const terbuka = materi?.progres.terbuka.kuis ?? false;
@@ -88,7 +91,10 @@ export default function Kuis() {
           ? { ...x, status: hasil.status, jumlah_salah: hasil.jumlah_salah, sisa_kesempatan: hasil.sisa_kesempatan, jawaban_terakhir: isi }
           : x),
       });
+      maskot.tampilkan(hasil.status === "benar" ? "benar" : "salah");
+
       if (hasil.sesi_selesai) {
+        await new Promise((r) => setTimeout(r, 1800));
         await muatUlang();
         navigate(`${dasar}/kuis/hasil`);
       }
@@ -136,6 +142,7 @@ export default function Kuis() {
           </div>
         );
       })}
+      <MaskotKuis status={maskot.status} pemicu={maskot.pemicu} />
     </KerangkaMateri>
   );
 }
