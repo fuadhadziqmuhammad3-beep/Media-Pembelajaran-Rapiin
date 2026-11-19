@@ -36,7 +36,7 @@ function KartuSoal({ soal }: { soal: PembahasanSoal }) {
 
       {soal.tipe_soal === "fill_blank" && soal.kode_soal && (
         <>
-          <pre className="kode-kunci dark">{isiKunci(soal)}</pre>
+          <pre className="kode-kunci blok-kode">{isiKunci(soal)}</pre>
           {soal.jawaban_user.length > 0 && (
             <div className="jawabanmu">Jawabanmu terakhir: <b>{soal.jawaban_user.join(" · ")}</b></div>
           )}

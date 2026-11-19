@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { Pause, Play, RotateCcw, SkipBack, SkipForward } from "lucide-react";
@@ -11,6 +11,7 @@ import type { SimulasiResp } from "../../types/api";
 import "./Animasi.css";
 
 const DATA_AWAL = "5, 1, 3, 12, 10, 30";
+const SLOT = 56; // lebar kotak 46 + jarak 10
 
 /** "5, 1 3" -> [5, 1, 3]; mengembalikan pesan galat kalau tidak sah (aturan sama dengan backend). */
 function urai(teks: string): { data: number[] } | { galat: string } {
@@ -86,12 +87,35 @@ export default function Animasi() {
     if (main && langkah >= total) setMain(false);
   }, [main, langkah, total]);
 
+    // Lacak "siapa" kotak mana setelah tiap langkah, supaya bisa digeser mulus.
+  const urutanId = useMemo(() => {
+    if (!sim) return [] as number[][];
+    let id = sim.data_awal.map((_, k) => k);
+    let prev = sim.data_awal;
+    const hasil = [id];
+    for (const l of sim.langkah) {
+      const cur = l.susunan_sesudah;
+      const baru = [...id];
+      const beda = cur.map((v, k) => (v !== prev[k] ? k : -1)).filter((k) => k >= 0);
+      if (beda.length === 2 && prev[beda[0]] === cur[beda[1]] && prev[beda[1]] === cur[beda[0]]) {
+        [baru[beda[0]], baru[beda[1]]] = [baru[beda[1]], baru[beda[0]]];
+      }
+      hasil.push(baru);
+      id = baru;
+      prev = cur;
+    }
+    return hasil;
+  }, [sim]);
+
   if (!materi) return <Navigate to="/" replace />;
   if (!materi.progres.terbuka.animasi) return <Navigate to={`/materi/${materi.id_materi}`} replace />;
 
   const aktif = sim && langkah > 0 ? sim.langkah[langkah - 1] : null;
   const susunan = sim ? (aktif ? aktif.susunan_sesudah : sim.data_awal) : [];
   const sorot = aktif?.baris_kode ?? [];
+  const sebelum = sim && langkah > 1 ? sim.langkah[langkah - 2].susunan_sesudah : sim?.data_awal ?? [];
+  const tukar = !!aktif && aktif.susunan_sesudah.some((v, k) => v !== sebelum[k]);
+  const idSekarang = urutanId[langkah] ?? susunan.map((_, k) => k);
 
   function terapkan(e: FormEvent) {
     e.preventDefault();
@@ -118,10 +142,23 @@ export default function Animasi() {
             <button className="btn" disabled={memuat}>{memuat ? "..." : "Terapkan"}</button>
           </form>
           {galat && <p className="galat" role="alert">{galat}</p>}
-          <div className="boxes">
-            {susunan.map((n, i) => (
-              <b key={i} className={aktif && (i === aktif.i || i === aktif.j) ? "red" : "mint"}>{n}</b>
-            ))}
+                    <div className="geser" style={{ width: susunan.length * SLOT }}>
+            {idSekarang.map((_, id) => {
+              const pos = idSekarang.indexOf(id);
+              const dibandingkan = !!aktif && (pos === aktif.i || pos === aktif.j);
+              const kelas = !dibandingkan ? "mint" : tukar ? `tukar ${pos === aktif!.i ? "atas" : "bawah"}` : "banding";
+              return (
+                <span key={id} className="slot-geser"
+                  style={{ transform: `translateX(${pos * SLOT}px)`, transitionDuration: `${Math.min(0.5, jeda / 1000 * 0.6)}s` }}>
+                  <b key={`${langkah}-${kelas}`} className={kelas}>{susunan[pos]}</b>
+                </span>
+              );
+            })}
+          </div>
+          <div className="legenda">
+            <span><i className="banding" />dibandingkan</span>
+            <span><i className="tukar" />ditukar</span>
+            <span><i className="mint" />belum/aman</span>
           </div>
           <div className="expl">{aktif ? aktif.penjelasan : sim ? "Tekan tombol putar atau langkah berikutnya untuk memulai." : "Memuat animasi..."}</div>
           <div className="ctl">
@@ -136,7 +173,7 @@ export default function Animasi() {
         </div>
         <div>
           <h2>Kode C</h2>
-          <pre className="grey kode">
+          <pre className="blok-kode">
             {sim ? sim.kode_c.map((baris, i) => (
               <div key={i} className={sorot.includes(i + 1) ? "baris sorot" : "baris"}><span className="no">{i + 1}</span>{baris}</div>
             )) : null}

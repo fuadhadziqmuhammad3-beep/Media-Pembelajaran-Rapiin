@@ -1,4 +1,5 @@
-:root{--bg:#ffd1da;--panel:#ffd4dc;--card:#fff0f2;--ink:#4a1d2e;--mut:#9b5b6e;--red:#d9305c;--pink:#ff84a0;--mint:#7fe0c3;--rail:#4a1d2e;--grey:#d9d9d9}
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap");
+:root{--bg:#ffd1da;--panel:#ffd4dc;--card:#fff0f2;--ink:#4a1d2e;--mut:#9b5b6e;--red:#d9305c;--pink:#ff84a0;--mint:#7fe0c3;--rail:#4a1d2e;--grey:#d9d9d9;--kode-bg:#4a1530;--kode-teks:#fbe3ea;--kode-no:#c98a9f;--kode-sorot:rgba(255,130,165,.35);--kode-font:"JetBrains Mono",ui-monospace,Consolas,monospace}
 *{box-sizing:border-box;margin:0}
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 a{color:inherit;text-decoration:none}
@@ -61,3 +62,8 @@ h2{font-size:30px;font-weight:700}
 .msg b{font-size:19px;margin-right:8px}.msg span{font-size:12px}
 .kodec{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start}
 .kodec h2{font-size:26px;margin-bottom:12px}
+/* ===== Blok kode (dipakai semua halaman) ===== */
+pre.blok-kode{margin:0;padding:16px 0;background:var(--kode-bg);color:var(--kode-teks);font-family:var(--kode-font);font-size:13px;line-height:1.75;border-radius:24px;box-shadow:0 10px 24px rgba(74,21,48,.25);overflow:auto;white-space:pre}
+pre.blok-kode .baris{display:block;padding:0 16px 0 0;white-space:pre}
+pre.blok-kode .baris.sorot{background:var(--kode-sorot);font-weight:400}
+pre.blok-kode .baris .no{display:inline-block;width:2.5em;margin:0 14px 0 8px;text-align:right;font-size:inherit;font-weight:400;color:var(--kode-no);user-select:none}

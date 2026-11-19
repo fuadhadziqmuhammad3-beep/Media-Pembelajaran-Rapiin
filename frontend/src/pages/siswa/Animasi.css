@@ -2,7 +2,20 @@
 .isi-anim .galat{color:#c0264b;font-size:12px}
 .isi-anim .row{align-items:center}
 .isi-anim .ctl button:disabled{opacity:.5;cursor:not-allowed}
-.isi-anim .kode{margin:0;padding:12px 0;max-height:420px;overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--ink)}
-.isi-anim .kode .baris{display:block;padding:1px 12px;white-space:pre}
-.isi-anim .kode .baris.sorot{background:#ff9fb2;font-weight:700}
-.isi-anim .kode .no{font-size:12px;font-weight:400;display:inline-block;width:2em;color:var(--mut);user-select:none}
+.isi-anim pre.blok-kode{max-height:420px}
+.isi-anim .geser{position:relative;height:60px;margin:6px 0}
+.isi-anim .slot-geser{position:absolute;top:8px;left:0;width:46px;height:46px;transition-property:transform;transition-timing-function:cubic-bezier(.3,.8,.3,1)}
+.isi-anim .slot-geser b{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:18px;font-weight:700;box-shadow:0 3px 5px #0003;transition:background .25s,color .25s}
+.isi-anim .slot-geser b.mint{background:var(--mint);color:var(--ink)}
+.isi-anim .slot-geser b.banding{background:#ffc94d;color:var(--ink);outline:3px solid #e8a400;outline-offset:2px}
+.isi-anim .slot-geser b.tukar{background:var(--red);color:#fff}
+.isi-anim .slot-geser b.tukar.atas{animation:lompat-atas .5s ease-in-out}
+.isi-anim .slot-geser b.tukar.bawah{animation:lompat-bawah .5s ease-in-out}
+@keyframes lompat-atas{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes lompat-bawah{0%,100%{transform:translateY(0)}50%{transform:translateY(14px)}}
+.isi-anim .legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--mut)}
+.isi-anim .legenda span{display:flex;align-items:center;gap:6px}
+.isi-anim .legenda i{width:14px;height:14px;border-radius:5px;display:inline-block}
+.isi-anim .legenda i.banding{background:#ffc94d;border:1px solid #e8a400}
+.isi-anim .legenda i.tukar{background:var(--red)}
+.isi-anim .legenda i.mint{background:var(--mint)}

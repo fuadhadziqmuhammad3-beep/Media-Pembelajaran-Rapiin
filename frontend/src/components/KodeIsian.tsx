@@ -12,7 +12,7 @@ interface Props {
 export default function KodeIsian({ kode, nilai, terkunci, onUbah }: Props) {
   const bagian = kode.split(/(\{\{\d+\}\})/);
   return (
-    <pre className="kode-isian dark">
+    <pre className="kode-isian blok-kode">
       {bagian.map((b, i) => {
         const cocok = /^\{\{(\d+)\}\}$/.exec(b);
         if (!cocok) return <span key={i}>{b}</span>;

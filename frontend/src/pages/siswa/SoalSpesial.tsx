@@ -263,7 +263,7 @@ export default function SoalSpesial() {
 
               <div>
                 <h2>Kode C</h2>
-                <pre className="grey kode">
+                <pre className="blok-kode">
                   {sp.kode_c.map((baris, i) => (
                     <div key={i} className="baris"><span className="no">{i + 1}</span>{baris}</div>
                   ))}
