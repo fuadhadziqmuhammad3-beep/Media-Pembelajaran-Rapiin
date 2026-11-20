@@ -81,3 +81,54 @@ pre.blok-kode .baris .no{display:inline-block;width:2.5em;margin:0 14px 0 8px;te
 .kt.target{transform:translateY(-6px)}
 .kt.statis{cursor:default}
 .kt[aria-disabled="true"]{cursor:default}
+/* ===== Efek hover & klik untuk semua tombol ===== */
+button,
+.btn,
+.nav a,
+.rail a,
+.rail button {
+  transition: transform .15s ease, box-shadow .15s ease, background-color .2s ease, filter .2s ease, opacity .2s;
+}
+
+/* hover: naik sedikit + lebih terang */
+.btn:not(:disabled):hover,
+.ctl button:not(:disabled):hover,
+.tabs button:hover,
+.filter button:hover,
+.pilih button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(74, 21, 48, .22);
+  filter: brightness(1.05);
+}
+
+/* ditekan: turun sedikit */
+.btn:not(:disabled):active,
+.ctl button:not(:disabled):active,
+.tabs button:active,
+.filter button:active,
+.pilih button:active {
+  transform: translateY(0) scale(.97);
+  box-shadow: 0 2px 4px rgba(74, 21, 48, .2);
+}
+
+/* menu samping & rail */
+.nav a:not(.on):hover { background: rgba(255, 255, 255, .6); }
+.rail a:hover,
+.rail button:hover { color: #fff; transform: scale(1.1); }
+
+/* tombol nonaktif tidak bereaksi */
+button:disabled { cursor: not-allowed; }
+
+/* aksesibilitas: tanda fokus saat pakai keyboard */
+button:focus-visible,
+.btn:focus-visible,
+a:focus-visible {
+  outline: 3px solid #d63a67;
+  outline-offset: 2px;
+}
+
+/* hormati pengguna yang mematikan animasi */
+@media (prefers-reduced-motion: reduce) {
+  button, .btn { transition: none; }
+  .btn:hover, .ctl button:hover { transform: none; }
+}
