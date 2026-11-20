@@ -1,21 +1,67 @@
 .isi-anim{border-radius:28px;min-height:480px;padding:26px 36px}
 .isi-anim .galat{color:#c0264b;font-size:12px}
-.isi-anim .row{align-items:center}
 .isi-anim .ctl button:disabled{opacity:.5;cursor:not-allowed}
 .isi-anim pre.blok-kode{max-height:420px}
-.isi-anim .geser{position:relative;height:60px;margin:6px 0}
-.isi-anim .slot-geser{position:absolute;top:8px;left:0;width:46px;height:46px;transition-property:transform;transition-timing-function:cubic-bezier(.3,.8,.3,1)}
-.isi-anim .slot-geser b{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:18px;font-weight:700;box-shadow:0 3px 5px #0003;transition:background .25s,color .25s}
-.isi-anim .slot-geser b.mint{background:var(--mint);color:var(--ink)}
-.isi-anim .slot-geser b.banding{background:#ffc94d;color:var(--ink);outline:3px solid #e8a400;outline-offset:2px}
-.isi-anim .slot-geser b.tukar{background:var(--red);color:#fff}
-.isi-anim .slot-geser b.tukar.atas{animation:lompat-atas .5s ease-in-out}
-.isi-anim .slot-geser b.tukar.bawah{animation:lompat-bawah .5s ease-in-out}
-@keyframes lompat-atas{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-@keyframes lompat-bawah{0%,100%{transform:translateY(0)}50%{transform:translateY(14px)}}
-.isi-anim .legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--mut)}
-.isi-anim .legenda span{display:flex;align-items:center;gap:6px}
-.isi-anim .legenda i{width:14px;height:14px;border-radius:5px;display:inline-block}
-.isi-anim .legenda i.banding{background:#ffc94d;border:1px solid #e8a400}
-.isi-anim .legenda i.tukar{background:var(--red)}
-.isi-anim .legenda i.mint{background:var(--mint)}
+
+/* ===== panel kiri ===== */
+.isi-anim .anim{width:480px;max-width:100%;background:#ffeaed;border-radius:24px;padding:22px 24px;gap:14px;box-shadow:0 6px 16px rgba(74,21,48,.12);font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
+.isi-anim .anim .row{gap:10px;align-items:center}
+.isi-anim .anim .inp{font-family:var(--kode-font);font-size:15px;font-weight:700;letter-spacing:0;border:1px solid #f0c8d1;border-radius:14px;padding:12px 16px;background:#fff8f9;color:var(--ink)}
+.isi-anim .anim .btn{border-radius:14px;padding:12px 20px;font-size:14px;font-family:inherit}
+
+/* ===== label j / j+1 ===== */
+.isi-anim .label-j{display:flex;gap:var(--j);justify-content:center;height:20px;margin-top:6px}
+.isi-anim .label-j span{width:var(--u);text-align:center;font-family:var(--kode-font);font-size:14px;font-weight:700;color:#d63a67;white-space:nowrap}
+
+/* ===== kotak ===== */
+.isi-anim .geser{position:relative;height:calc(var(--u) + 10px);margin:0 auto}
+.isi-anim .slot-geser{position:absolute;top:0;left:0;width:var(--u);height:calc(var(--u) + 8px);transition-property:transform;transition-timing-function:cubic-bezier(.3,.8,.3,1)}
+.isi-anim .slot-geser b{
+  box-sizing:border-box;width:var(--u);height:var(--u);
+  display:grid;place-items:center;
+  border-radius:calc(var(--u) * .25);
+  border:2.5px solid #5a1f36;border-bottom-width:6px;
+  font-family:var(--kode-font);font-size:calc(var(--u) * .42);font-weight:700;
+  transition:background .25s,color .25s;
+}
+.isi-anim .slot-geser b.awal{background:#ff9db1;color:#5a1f36}
+.isi-anim .slot-geser b.banding{background:#d63a67;color:#fff}
+.isi-anim .slot-geser b.akhir{background:#8fe5c4;color:#5a1f36}
+
+/* ditukar: merah tua + angka putih, melompat, lalu kembali pink */
+.isi-anim .slot-geser b.tukar{background:#ff9db1;color:#5a1f36}
+.isi-anim .slot-geser b.tukar.atas{animation:tukar-atas .7s ease-in-out}
+.isi-anim .slot-geser b.tukar.bawah{animation:tukar-bawah .7s ease-in-out}
+@keyframes tukar-atas{
+  0%{transform:translateY(0);background:#d63a67;color:#fff}
+  35%,65%{transform:translateY(-14px);background:#d63a67;color:#fff}
+  100%{transform:translateY(0);background:#ff9db1;color:#5a1f36}
+}
+@keyframes tukar-bawah{
+  0%{transform:translateY(0);background:#d63a67;color:#fff}
+  35%,65%{transform:translateY(14px);background:#d63a67;color:#fff}
+  100%{transform:translateY(0);background:#ff9db1;color:#5a1f36}
+}
+
+/* ===== nomor indeks ===== */
+.isi-anim .indeks{display:flex;gap:var(--j);justify-content:center;margin-top:2px}
+.isi-anim .indeks span{width:var(--u);text-align:center;font-size:13px;font-weight:700;color:var(--mut)}
+
+/* ===== penjelasan ===== */
+.isi-anim .expl{background:#f8dde2;border-radius:16px;padding:16px 20px;font-size:15px;line-height:1.5;color:var(--ink)}
+
+/* ===== tombol kontrol ===== */
+.isi-anim .ctl{gap:10px}
+.isi-anim .ctl button{width:44px;height:44px;border-radius:14px;border:1px solid #e8c0ca;background:#fff;color:var(--ink);box-shadow:0 3px 6px rgba(74,21,48,.12)}
+.isi-anim .ctl button.go{background:linear-gradient(135deg,#e8497a,#d9305c);border-color:transparent;color:#fff}
+.isi-anim .ctl small{font-size:14px;font-weight:700;color:var(--mut);min-width:60px;text-align:right}
+.isi-anim .kec{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--mut)}
+.isi-anim .kec input{accent-color:var(--red)}
+
+/* ===== legenda ===== */
+.isi-anim .legenda{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.isi-anim .legenda span{display:flex;align-items:center;gap:8px}
+.isi-anim .legenda i{width:18px;height:18px;border-radius:6px;border:2px solid #5a1f36;display:inline-block}
+.isi-anim .legenda i.banding{background:#d63a67}
+.isi-anim .legenda i.tukar{background:#ff7a9c}
+.isi-anim .legenda i.akhir{background:#8fe5c4}

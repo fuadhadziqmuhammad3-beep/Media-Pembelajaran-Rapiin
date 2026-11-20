@@ -6,6 +6,7 @@ import { useDataSiswa } from "../../components/dataSiswa";
 import type { Progres } from "../../types/api";
 import AxolotlAnim from "../../components/AxolotlAnim";
 import AnimasiSortingMini from "../../components/AnimasiSortingMini";
+import MaskotProgres from "../../components/MaskotProgres";
 import "./Beranda.css";
 
 const FILTER = ["Semua", "Berjalan", "Selesai"] as const;
@@ -31,11 +32,14 @@ export default function Beranda() {
       <p className="sub" style={{ marginTop: -14 }}>Mari mempelajari algoritma pengurutan data secara interaktif.</p>
 
       <div className="hero">
-        <div className="card">
-          <small className="sub">Progres Belajar</small>
-          <div className="besar">{ringkasan.persen}%</div>
-          <span className="chip">{ringkasan.tahap_selesai} dari {ringkasan.tahap_total} tahap selesai</span>
-          <Link className="sub lihat" to="/pembahasan">Lihat pembahasan →</Link>
+        <div className="card progres-card">
+          <MaskotProgres persen={ringkasan.persen} ukuran={130} />
+          <div className="progres-isi">
+            <small className="sub">Progres Belajar</small>
+            <div className="besar">{ringkasan.persen}%</div>
+            <span className="chip">{ringkasan.tahap_selesai} dari {ringkasan.tahap_total} tahap selesai</span>
+            <Link className="sub lihat" to="/pembahasan">Lihat pembahasan →</Link>
+          </div>
         </div>
         <div className="card anim-card">
         <div className="anim-row">

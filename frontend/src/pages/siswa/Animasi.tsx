@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import type { FormEvent } from "react";
+import type { CSSProperties, FormEvent } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { Pause, Play, RotateCcw, SkipBack, SkipForward } from "lucide-react";
 import { useDataSiswa } from "../../components/dataSiswa";
@@ -11,7 +11,6 @@ import type { SimulasiResp } from "../../types/api";
 import "./Animasi.css";
 
 const DATA_AWAL = "5, 1, 3, 12, 10, 30";
-const SLOT = 56; // lebar kotak 46 + jarak 10
 
 /** "5, 1 3" -> [5, 1, 3]; mengembalikan pesan galat kalau tidak sah (aturan sama dengan backend). */
 function urai(teks: string): { data: number[] } | { galat: string } {
@@ -87,7 +86,7 @@ export default function Animasi() {
     if (main && langkah >= total) setMain(false);
   }, [main, langkah, total]);
 
-    // Lacak "siapa" kotak mana setelah tiap langkah, supaya bisa digeser mulus.
+  // Lacak "siapa" kotak mana setelah tiap langkah, supaya bisa digeser mulus.
   const urutanId = useMemo(() => {
     if (!sim) return [] as number[][];
     let id = sim.data_awal.map((_, k) => k);
@@ -112,10 +111,15 @@ export default function Animasi() {
 
   const aktif = sim && langkah > 0 ? sim.langkah[langkah - 1] : null;
   const susunan = sim ? (aktif ? aktif.susunan_sesudah : sim.data_awal) : [];
+  const n = susunan.length;
+  const ukuran = n <= 5 ? 52 : n <= 7 ? 44 : n <= 9 ? 38 : 30;
+  const jarak = 8;
+  const SLOT = ukuran + jarak;
   const sorot = aktif?.baris_kode ?? [];
   const sebelum = sim && langkah > 1 ? sim.langkah[langkah - 2].susunan_sesudah : sim?.data_awal ?? [];
   const tukar = !!aktif && aktif.susunan_sesudah.some((v, k) => v !== sebelum[k]);
   const idSekarang = urutanId[langkah] ?? susunan.map((_, k) => k);
+  const akhir = total > 0 && langkah === total;
 
   function terapkan(e: FormEvent) {
     e.preventDefault();
@@ -136,17 +140,28 @@ export default function Animasi() {
     >
       <Pemantik pertanyaan={materi.pertanyaan_pemantik} petunjuk={materi.petunjuk_pemantik} />
       <div className="card kodec isi-anim">
-        <div className="anim">
+        <div className="anim" style={{ "--u": `${ukuran}px`, "--j": `${jarak}px` } as CSSProperties}>
           <form className="row" onSubmit={terapkan}>
             <input className="inp" value={teks} onChange={(e) => setTeks(e.target.value)} aria-label="Data yang diurutkan" />
             <button className="btn" disabled={memuat}>{memuat ? "..." : "Terapkan"}</button>
           </form>
           {galat && <p className="galat" role="alert">{galat}</p>}
-                    <div className="geser" style={{ width: susunan.length * SLOT }}>
+
+          <div className="label-j">
+            {susunan.map((_, k) => (
+              <span key={k}>{aktif && !akhir ? (k === aktif.i ? "j" : k === aktif.j ? "j+1" : "") : ""}</span>
+            ))}
+          </div>
+
+          <div className="geser" style={{ width: n * SLOT - jarak }}>
             {idSekarang.map((_, id) => {
               const pos = idSekarang.indexOf(id);
               const dibandingkan = !!aktif && (pos === aktif.i || pos === aktif.j);
-              const kelas = !dibandingkan ? "mint" : tukar ? `tukar ${pos === aktif!.i ? "atas" : "bawah"}` : "banding";
+              const kelas = akhir
+                ? "akhir"
+                : dibandingkan
+                  ? (tukar ? `tukar ${pos === aktif!.i ? "atas" : "bawah"}` : "banding")
+                  : "awal";
               return (
                 <span key={id} className="slot-geser"
                   style={{ transform: `translateX(${pos * SLOT}px)`, transitionDuration: `${Math.min(0.5, jeda / 1000 * 0.6)}s` }}>
@@ -155,12 +170,19 @@ export default function Animasi() {
               );
             })}
           </div>
-          <div className="legenda">
-            <span><i className="banding" />dibandingkan</span>
-            <span><i className="tukar" />ditukar</span>
-            <span><i className="mint" />belum/aman</span>
+
+          <div className="indeks">
+            {susunan.map((_, k) => <span key={k}>{k}</span>)}
           </div>
-          <div className="expl">{aktif ? aktif.penjelasan : sim ? "Tekan tombol putar atau langkah berikutnya untuk memulai." : "Memuat animasi..."}</div>
+
+          <div className="expl">
+            {aktif
+              ? aktif.penjelasan
+              : sim
+                ? `Array awal berisi ${sim.data_awal.length} elemen, play untuk memulai.`
+                : "Memuat animasi..."}
+          </div>
+
           <div className="ctl">
             <button type="button" aria-label="Ulang dari awal" onClick={() => { setMain(false); setLangkah(0); }}><RotateCcw size={16} /></button>
             <button type="button" aria-label="Langkah sebelumnya" disabled={langkah === 0} onClick={() => { setMain(false); setLangkah((s) => Math.max(0, s - 1)); }}><SkipBack size={16} /></button>
@@ -169,7 +191,13 @@ export default function Animasi() {
             <input type="range" min={0} max={total} value={langkah} aria-label="Posisi langkah" onChange={(e) => { setMain(false); setLangkah(Number(e.target.value)); }} />
             <small>{langkah} / {total}</small>
           </div>
-          <label className="sub">Kecepatan <input type="range" min={0} max={100} value={kecepatan} onChange={(e) => setKecepatan(Number(e.target.value))} /></label>
+          <label className="kec">Kecepatan <input type="range" min={0} max={100} value={kecepatan} onChange={(e) => setKecepatan(Number(e.target.value))} /></label>
+
+          <div className="legenda">
+            <span><i className="banding" />dibandingkan</span>
+            <span><i className="tukar" />ditukar</span>
+            <span><i className="akhir" />posisi akhir</span>
+          </div>
         </div>
         <div>
           <h2>Kode C</h2>

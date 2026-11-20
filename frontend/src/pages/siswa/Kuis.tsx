@@ -91,7 +91,7 @@ export default function Kuis() {
           ? { ...x, status: hasil.status, jumlah_salah: hasil.jumlah_salah, sisa_kesempatan: hasil.sisa_kesempatan, jawaban_terakhir: isi }
           : x),
       });
-      maskot.tampilkan(hasil.status === "benar" ? "benar" : "salah");
+      maskot.tampilkan(hasil.status === "benar" ? "benar" : hasil.status === "gagal" ? "gagal" : "salah");
 
       if (hasil.sesi_selesai) {
         await new Promise((r) => setTimeout(r, 1800));

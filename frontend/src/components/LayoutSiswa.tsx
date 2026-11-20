@@ -6,6 +6,7 @@ import { useAuth } from "../context/AuthContext";
 import { daftarMateri, GalatApi, ringkasanProgres } from "../services/api";
 import type { MateriBerProgres, RingkasanProgres } from "../types/api";
 import type { DataSiswa } from "./dataSiswa";
+import logo from "../assets/logo/rapiin-logo.png";
 import "./LayoutSiswa.css";
 import KonfirmasiKeluar from "./KonfirmasiKeluar";
 import "./Rail.css";
@@ -60,7 +61,7 @@ export default function LayoutSiswa() {
   return (
     <div className="app">
       <aside className="rail">
-        <span className="logo">Logo</span>
+        <img className="logo-img" src={logo} alt="Rapiin" />
         <NavLink to="/" end className={aktif} aria-label="Beranda"><Home /></NavLink>
         <NavLink
           to={materiPertama ? `/materi/${materiPertama}` : "/"}

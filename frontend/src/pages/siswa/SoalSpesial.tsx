@@ -99,13 +99,12 @@ export default function SoalSpesial() {
         },
       }));
       let judul = h.diterima ? "Benar!" : "Belum tepat.";
-      if (h.status === "benar") judul = `Selesai! +${h.point_didapat} poin`;
-      if (h.status === "gagal") judul = "Kesempatan habis.";
+      if (h.status === "benar") maskot.tampilkan("benar");
+      else if (h.status === "gagal") maskot.tampilkan("gagal");
       const p: Pesan = { jenis: h.diterima ? "ok" : "salah", judul, teks: h.penjelasan.replace(/^Belum tepat\.\s*/, "") };
       setPesan((m) => ({ ...m, [q.id_soal]: p }));
       if (h.status === "benar") maskot.tampilkan("benar");
-      else if (!h.diterima || h.status === "gagal") maskot.tampilkan("salah");
-
+      else if (!h.diterima) maskot.tampilkan("salah");
       if (h.sesi_selesai) {
         await muatUlang();
         const t = await spesialTerakhir(materi!.id_materi);
