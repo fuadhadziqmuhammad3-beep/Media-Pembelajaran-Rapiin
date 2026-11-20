@@ -1,5 +1,6 @@
 import { Pause, Play, RotateCcw, SkipBack, SkipForward } from "lucide-react";
 import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import type { LangkahSimulasi } from "../types/api";
 import "./PemutarLangkah.css";
 
@@ -28,22 +29,34 @@ export default function PemutarLangkah({ dataAwal, kodeC, langkah }: Props) {
   const susunan = aktif ? aktif.susunan_sesudah : dataAwal;
   const sorot = aktif?.baris_kode ?? [];
   const gabung = aktif && aktif.kiri && aktif.kiri.length > 0;
+  const akhir = total > 0 && posisi === total;
+  const n = susunan.length;
+  const u = n <= 5 ? 52 : n <= 7 ? 44 : n <= 9 ? 38 : 30;
+  const dibanding = (i: number) => !!aktif && !gabung && !akhir && (i === aktif.i || i === aktif.j);
 
   return (
     <div className="pemutar kodec">
-      <div className="anim">
-        <div className="boxes">
-          {susunan.map((n, i) => (
-            <b key={i} className={aktif && !gabung && (i === aktif.i || i === aktif.j) ? "red" : "mint"}>{n}</b>
+      <div className="anim" style={{ "--u": `${u}px` } as CSSProperties}>
+        <div className="label-j">
+          {susunan.map((_, i) => (
+            <span key={i}>{aktif && !gabung && !akhir ? (i === aktif.i ? "j" : i === aktif.j ? "j+1" : "") : ""}</span>
           ))}
         </div>
+        <div className="kotak-baris">
+          {susunan.map((v, i) => (
+            <b key={`${posisi}-${i}`} className={`kt statis ${akhir ? "akhir" : dibanding(i) ? "banding" : ""}`}>{v}</b>
+          ))}
+        </div>
+        <div className="indeks">{susunan.map((_, i) => <span key={i}>{i}</span>)}</div>
+
         {gabung && (
           <div className="gabung">
-            <small>Kiri</small><div className="tiles kecil">{aktif.kiri?.map((n, i) => <b key={i}>{n}</b>)}</div>
-            <small>Kanan</small><div className="tiles kecil">{aktif.kanan?.map((n, i) => <b key={i}>{n}</b>)}</div>
-            <small>Hasil gabungan</small><div className="tiles kecil">{aktif.hasil?.map((n, i) => <b key={i}>{n}</b>)}</div>
+            <small>Kiri</small><div className="tiles kecil">{aktif.kiri?.map((v, i) => <b key={i} className="kt statis">{v}</b>)}</div>
+            <small>Kanan</small><div className="tiles kecil">{aktif.kanan?.map((v, i) => <b key={i} className="kt statis">{v}</b>)}</div>
+            <small>Hasil gabungan</small><div className="tiles kecil">{aktif.hasil?.map((v, i) => <b key={i} className="kt statis akhir">{v}</b>)}</div>
           </div>
         )}
+
         <div className="expl">{aktif ? aktif.penjelasan : "Tekan putar atau langkah berikutnya untuk melihat urutan yang benar."}</div>
         <div className="ctl">
           <button type="button" aria-label="Ulang dari awal" onClick={() => { setMain(false); setPosisi(0); }}><RotateCcw size={16} /></button>
@@ -53,10 +66,14 @@ export default function PemutarLangkah({ dataAwal, kodeC, langkah }: Props) {
           <input type="range" min={0} max={total} value={posisi} aria-label="Posisi langkah" onChange={(e) => { setMain(false); setPosisi(Number(e.target.value)); }} />
           <small>{posisi} / {total}</small>
         </div>
+        <div className="legenda">
+          <span><i className="banding" />dibandingkan</span>
+          <span><i className="akhir" />posisi akhir</span>
+        </div>
       </div>
       <div>
         <h2>Kode C</h2>
-        <pre className="grey kode">
+        <pre className="blok-kode">
           {kodeC.map((baris, i) => (
             <div key={i} className={sorot.includes(i + 1) ? "baris sorot" : "baris"}><span className="no">{i + 1}</span>{baris}</div>
           ))}

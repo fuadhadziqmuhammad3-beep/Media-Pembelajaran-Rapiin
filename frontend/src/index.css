@@ -68,3 +68,16 @@ pre.blok-kode{margin:0;padding:16px 0;background:var(--kode-bg);color:var(--kode
 pre.blok-kode .baris{display:block;padding:0 16px 0 0;white-space:pre}
 pre.blok-kode .baris.sorot{background:var(--kode-sorot);font-weight:400}
 pre.blok-kode .baris .no{display:inline-block;width:2.5em;margin:0 14px 0 8px;text-align:right;font-size:inherit;font-weight:400;color:var(--kode-no);user-select:none}
+/* ===== kotak sorting (dipakai Soal Spesial & Pembahasan) ===== */
+.kt{box-sizing:border-box;width:var(--u,52px);height:var(--u,52px);display:grid;place-items:center;padding:0;
+  border-radius:calc(var(--u,52px) * .25);border:2.5px solid #5a1f36;border-bottom-width:6px;
+  background:#ff9db1;color:#5a1f36;font-family:var(--kode-font);font-size:calc(var(--u,52px) * .42);font-weight:700;
+  cursor:grab;user-select:none;transition:background .25s,color .25s,transform .15s,opacity .15s}
+.kt.banding{background:#d63a67;color:#fff}
+.kt.akhir{background:#8fe5c4;color:#5a1f36}
+.kt.habis{background:#eee;border-color:#ccc;color:#aaa}
+.kt.dipilih{outline:3px solid #5a1f36;outline-offset:2px}
+.kt.diseret{opacity:.4}
+.kt.target{transform:translateY(-6px)}
+.kt.statis{cursor:default}
+.kt[aria-disabled="true"]{cursor:default}

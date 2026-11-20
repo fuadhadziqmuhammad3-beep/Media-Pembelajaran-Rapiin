@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { CSSProperties, KeyboardEvent } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { useDataSiswa } from "../../components/dataSiswa";
 import KerangkaMateri from "../../components/KerangkaMateri";
@@ -29,6 +30,9 @@ export default function SoalSpesial() {
   const [sibuk, setSibuk] = useState(false);
   const [galat, setGalat] = useState("");
   const [putaran, setPutaran] = useState(0); // naik = muat ulang dari server (ulangi)
+  const [seret, setSeret] = useState<number | null>(null);
+  const [sasaran, setSasaran] = useState<number | null>(null);
+  const [seretSisi, setSeretSisi] = useState<"kiri" | "kanan" | null>(null);
   const maskot = useMaskotKuis();
 
   const id = materi?.id_materi;
@@ -146,7 +150,10 @@ export default function SoalSpesial() {
     else if (terpilih === indeks) setTerpilih(null);
     else void kirim(q, { aksi: "tukar", i: terpilih, j: indeks });
   }
-
+  const U = { "--u": "54px" } as CSSProperties;
+  const tekan = (fn: () => void) => (e: KeyboardEvent) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); }
+  };
   const lanjut = materi.progres.spesial_selesai
     ? <Link className="btn pink" to={`/pembahasan?materi=${materi.id_materi}`}>Lanjut</Link>
     : <button type="button" className="btn pink" disabled title="Selesaikan semua Soal Spesial dulu">Lanjut</button>;
@@ -176,9 +183,9 @@ export default function SoalSpesial() {
               <h2>Petunjuk pengerjaan</h2>
               <p>{soal.pertanyaan}</p>
               {merge ? (
-                <p>Cara mengerjakan: klik elemen terdepan (yang berbingkai merah) dari bagian Kiri atau Kanan yang harus diambil lebih dulu, sampai semua elemen masuk ke hasil gabungan.</p>
+                <p>Cara mengerjakan: klik atau seret elemen terdepan (berbingkai merah) dari bagian Kiri atau Kanan ke kotak Hasil gabungan, sampai semua elemen masuk.</p>
               ) : (
-                <p>Cara mengerjakan: klik dua kotak untuk menukarnya, atau tekan &quot;Tidak Perlu Ditukar&quot; kalau pasangan berwarna merah sudah benar.</p>
+                <p>Cara mengerjakan: klik dua kotak, atau seret satu kotak ke kotak lain untuk menukarnya. Tekan &quot;Tidak Perlu Ditukar&quot; kalau pasangan berwarna merah sudah benar.</p>
               )}
               <p>Poin awal 100, setiap petunjuk memotong 5 poin. Kesempatan salah: {soal.jumlah_salah + soal.sisa_kesempatan} kali per soal.</p>
             </div>
@@ -193,7 +200,7 @@ export default function SoalSpesial() {
             )}
 
             <div className="card kodec isi-spesial">
-              <div className="panel">
+              <div className="panel" style={U}>
                 <div className="info">
                   <span>Langkah {sp.langkah_diterima} / {sp.total_langkah}</span>
                   <span>Poin: {sp.poin_sekarang}</span>
@@ -204,7 +211,7 @@ export default function SoalSpesial() {
                 {merge && sp.merge ? (
                   <>
                     <div className="baris"><small>Susunan sekarang</small>
-                      <div className="tiles">{sp.susunan_sekarang.map((n, i) => <button key={i} type="button" disabled className="habis">{n}</button>)}</div>
+                      <div className="tiles">{sp.susunan_sekarang.map((n, i) => <div key={i} className="kt statis">{n}</div>)}</div>
                     </div>
                     <small>Penggabungan {sp.merge.penggabungan} dari {sp.merge.total_penggabungan}</small>
                     {([
@@ -216,17 +223,23 @@ export default function SoalSpesial() {
                         <div className="tiles">
                           {isi.map((n, i) => {
                             const bisa = !selesai && !sibuk && i === depan;
+                            const ambil = () => { if (bisa) void kirim(soal, { aksi: "ambil", sisi }); };
                             return (
-                              <button key={i} type="button" disabled={!bisa}
-                                className={`${i === depan ? "depan" : ""} ${depan !== undefined && i < depan ? "habis" : ""}`}
-                                onClick={() => void kirim(soal, { aksi: "ambil", sisi })}>{n}</button>
+                              <div key={i} role="button" tabIndex={bisa ? 0 : -1} aria-disabled={!bisa}
+                                className={`kt ${i === depan ? "banding" : ""} ${depan !== undefined && i < depan ? "habis" : ""} ${seretSisi === sisi && bisa ? "diseret" : ""}`}
+                                draggable={bisa}
+                                onClick={ambil} onKeyDown={tekan(ambil)}
+                                onDragStart={(e) => { setSeretSisi(sisi); e.dataTransfer.setData("text/plain", sisi); }}
+                                onDragEnd={() => setSeretSisi(null)}>{n}</div>
                             );
                           })}
                         </div>
                       </div>
                     ))}
                     <div className="baris"><small>Hasil gabungan</small>
-                      <div className="slot">
+                      <div className={`slot ${seretSisi ? "siap" : ""}`}
+                        onDragOver={(e) => { if (seretSisi) e.preventDefault(); }}
+                        onDrop={(e) => { e.preventDefault(); if (seretSisi) void kirim(soal, { aksi: "ambil", sisi: seretSisi }); setSeretSisi(null); }}>
                         {Array.from({ length: sp.merge.kiri.length + sp.merge.kanan.length }, (_, i) => (
                           <i key={i} className={i < sp.merge!.hasil.length ? "isi" : ""}>{sp.merge!.hasil[i] ?? ""}</i>
                         ))}
@@ -237,8 +250,24 @@ export default function SoalSpesial() {
                   <div className="tiles">
                     {sp.susunan_sekarang.map((n, i) => {
                       const p = sp.pasangan_sekarang;
-                      const kelas = `${p && (i === p.i || i === p.j) ? "pasang" : ""} ${terpilih === i ? "dipilih" : ""}`;
-                      return <button key={i} type="button" className={kelas} disabled={selesai || sibuk} onClick={() => klikKotak(soal, i)}>{n}</button>;
+                      const aktifKotak = !selesai && !sibuk;
+                      return (
+                        <div key={i} role="button" tabIndex={aktifKotak ? 0 : -1} aria-disabled={!aktifKotak}
+                          className={`kt ${p && (i === p.i || i === p.j) ? "banding" : ""} ${terpilih === i ? "dipilih" : ""} ${seret === i ? "diseret" : ""} ${sasaran === i && seret !== i ? "target" : ""}`}
+                          draggable={aktifKotak}
+                          onClick={() => klikKotak(soal, i)}
+                          onKeyDown={tekan(() => klikKotak(soal, i))}
+                          onDragStart={(e) => { setSeret(i); setTerpilih(null); e.dataTransfer.setData("text/plain", String(i)); }}
+                          onDragOver={(e) => { if (seret !== null) { e.preventDefault(); setSasaran(i); } }}
+                          onDragLeave={() => setSasaran(null)}
+                          onDrop={(e) => {
+                            e.preventDefault();
+                            const dari = seret;
+                            setSeret(null); setSasaran(null);
+                            if (dari !== null && dari !== i) void kirim(soal, { aksi: "tukar", i: dari, j: i });
+                          }}
+                          onDragEnd={() => { setSeret(null); setSasaran(null); }}>{n}</div>
+                      );
                     })}
                   </div>
                 )}
