@@ -9,6 +9,7 @@ import type { DataSiswa } from "./dataSiswa";
 import logo from "../assets/logo/rapiin-logo.png";
 import "./LayoutSiswa.css";
 import KonfirmasiKeluar from "./KonfirmasiKeluar";
+import PillWadah from "./PillWadah";
 import "./Rail.css";
 
 const IKON: Record<string, LucideIcon> = {
@@ -60,7 +61,7 @@ export default function LayoutSiswa() {
 
   return (
     <div className="app">
-      <aside className="rail">
+      <PillWadah as="aside" className="rail" varian="rail" kunci={pathname} tunggu={[materiPertama]}>
         <img className="logo-img" src={logo} alt="Rapiin" />
         <NavLink to="/" end className={aktif} aria-label="Beranda"><Home /></NavLink>
         <NavLink
@@ -72,7 +73,7 @@ export default function LayoutSiswa() {
         <NavLink to="/pembahasan" className={aktif} aria-label="Pembahasan"><Bookmark /></NavLink>
         <NavLink to="/akun" className={aktif} aria-label="Ganti kata sandi"><KeyRound /></NavLink>
         <button type="button" className="out" onClick={() => setTanyaKeluar(true)} aria-label="Keluar"><LogOut size={32} /></button>
-      </aside>
+      </PillWadah>
 
       <aside className="side">
         <div className="who">
@@ -83,20 +84,20 @@ export default function LayoutSiswa() {
           </div>
         </div>
         <p className="lbl">Menu</p>
-        <nav className="nav">
+        <PillWadah className="nav" kunci={pathname} tunggu={[evaluasiTerbuka]}>
           <NavLink to="/" end className={aktif}><Home size={18} />Beranda</NavLink>
           {evaluasiTerbuka
             ? <NavLink to="/evaluasi" className={aktif}><Trophy size={18} />Evaluasi</NavLink>
             : <a aria-disabled="true" title="Selesaikan satu materi sampai Soal Spesial untuk membuka evaluasi"><Trophy size={18} />Evaluasi</a>}
           <NavLink to="/pembahasan" className={aktif}><Bookmark size={18} />Pembahasan</NavLink>
-        </nav>
+        </PillWadah>
         <p className="lbl" style={{ marginTop: 70 }}>Materi</p>
-        <nav className="nav">
+        <PillWadah className="nav" kunci={pathname} tunggu={[materi]}>
           {(materi ?? []).map((m) => {
             const Ikon = IKON[m.algoritma] ?? Folder;
             return <NavLink key={m.id_materi} to={`/materi/${m.id_materi}`} className={aktif}><Ikon size={18} />{m.judul}</NavLink>;
           })}
-        </nav>
+        </PillWadah>
         <hr />
         <div className="tree">
           {(materi ?? []).map((m) => (
@@ -129,4 +130,3 @@ export default function LayoutSiswa() {
     </div>
   );
 }
-
