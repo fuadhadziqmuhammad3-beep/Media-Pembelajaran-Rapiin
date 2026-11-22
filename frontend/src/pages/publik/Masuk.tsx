@@ -1,7 +1,6 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import KerangkaAuth from "../../components/KerangkaAuth";
 import { useAuth } from "../../context/AuthContext";
 import { GalatApi, masuk, simpanToken } from "../../services/api";
 
@@ -31,7 +30,6 @@ export default function Masuk() {
   }
 
   return (
-    <KerangkaAuth tab="masuk" kelas="masuk">
       <form onSubmit={kirim}>
         <h3>Masuk ke Akunmu</h3>
         <small>Progres belajarmu tersimpan di akun ini</small>
@@ -45,6 +43,5 @@ export default function Masuk() {
         <button className="utama" disabled={memproses}>{memproses ? "Memproses..." : "Masuk"}</button>
         <Link className="tautan" to="/lupa-password">Lupa kata sandi?</Link>
       </form>
-    </KerangkaAuth>
   );
 }

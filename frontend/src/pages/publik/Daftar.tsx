@@ -1,7 +1,6 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import KerangkaAuth from "../../components/KerangkaAuth";
 import { useAuth } from "../../context/AuthContext";
 import { daftar, GalatApi, simpanToken } from "../../services/api";
 import "./Daftar.css";
@@ -33,7 +32,6 @@ export default function Daftar() {
   }
 
   return (
-    <KerangkaAuth tab="daftar" kampus kelas="daftar">
       <form onSubmit={kirim}>
         <h3>Buat akun baru</h3>
         <label htmlFor="nama">Nama</label>
@@ -49,6 +47,5 @@ export default function Daftar() {
         {galat && <p className="err" role="alert">{galat}</p>}
         <button className="utama" disabled={memproses}>{memproses ? "Memproses..." : "Daftar dan mulai belajar"}</button>
       </form>
-    </KerangkaAuth>
   );
 }

@@ -22,13 +22,16 @@ import Pembahasan from "./pages/siswa/Pembahasan";
 import GantiSandiSiswa from "./pages/siswa/GantiSandi";
 import GantiSandiAdmin from "./pages/admin/GantiSandi";
 import SoalSpesial from "./pages/siswa/SoalSpesial";
+import LayoutAuth from "./components/LayoutAuth";
 
 export default function App() {
   return (
     <Routes>
       {/* Publik */}
-      <Route path="/masuk" element={<Masuk />} />
-      <Route path="/daftar" element={<Daftar />} />
+      <Route element={<LayoutAuth />}>
+        <Route path="/masuk" element={<Masuk />} />
+        <Route path="/daftar" element={<Daftar />} />
+      </Route>
       <Route path="/lupa-password" element={<LupaPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
 

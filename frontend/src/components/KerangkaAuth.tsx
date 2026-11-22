@@ -23,7 +23,8 @@ export default function KerangkaAuth({ tab, kampus, kelas = "", children }: Prop
       <section className="kanan">
         <div className="kartu">
           {tab && (
-            <div className="tab">
+            <div className={`tab ${tab}`}>
+              <span className="tab-pill" aria-hidden="true" />
               <Link to="/masuk" className={tab === "masuk" ? "on" : ""}>Masuk</Link>
               <Link to="/daftar" className={tab === "daftar" ? "on" : ""}>Daftar</Link>
             </div>
