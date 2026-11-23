@@ -1,4 +1,6 @@
 .env
+.env.lokal
+.env.tidb
 tmp/
 uploads/
 *.exe
