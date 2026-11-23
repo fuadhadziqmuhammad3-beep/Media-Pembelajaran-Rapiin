@@ -19,7 +19,7 @@ Proyek UAS Pemrograman Internet.
 │   ├── utils/        JWT, hash kata sandi
 │   ├── main.go       daftar rute
 │   └── .env.example  contoh pengaturan (salin menjadi .env)
-├── frontend/     antarmuka pengguna (dikerjakan tim frontend)
+├── frontend/     antarmuka pengguna (React + TypeScript + Vite)
 └── README.md
 ```
 
@@ -70,6 +70,31 @@ Kebutuhan: Go, MySQL (contoh: XAMPP), dan opsional [Air](https://github.com/air-
 | `FRONTEND_URL` | alamat dasar frontend untuk tautan reset kata sandi di email (bawaan `http://localhost:5173`) |
 | `RESET_TOKEN_MENIT` | masa berlaku tautan reset kata sandi dalam menit (bawaan 30, maksimum 1440) |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | pengiriman email. **Kosongkan semuanya untuk mode pengembangan**: tautan reset hanya dicetak di terminal server, tanpa email sungguhan. Untuk Gmail: `smtp.gmail.com`, port `587`, dan sandi aplikasi (bukan kata sandi akun). Port 465 tidak didukung. |
+
+## Menjalankan frontend
+
+Kebutuhan: Node.js (versi LTS) dan backend yang sudah menyala.
+
+1. Masuk ke folder frontend dan pasang dependensi:
+
+   ```powershell
+   cd frontend
+   npm install
+   ```
+2. Salin contoh pengaturan menjadi `.env`. Isinya hanya alamat backend (`VITE_API_URL`, bawaan `http://localhost:8080`);
+   ubah bila port backend berbeda:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+3. Jalankan server pengembangan, lalu buka `http://localhost:5173`:
+
+   ```powershell
+   npm run dev
+   ```
+4. Build produksi (hasilnya di `dist/`): `npm run build`
+
+Perubahan `.env` frontend baru terbaca setelah `npm run dev` dimulai ulang.
 
 ## Aturan umum API
 
@@ -160,8 +185,16 @@ Alternatif tanpa email: admin dapat membuat kata sandi sementara lewat `PUT /api
 ```json
 { "data": [5, 1, 3, 12, 10], "arah": "naik" }
 ```
-Mengembalikan `jumlah_langkah` dan daftar `langkah` (untuk animasi). Untuk merge sort, tiap langkah menyertakan
-`sisi`, `kiri`, `kanan`, dan `hasil`.
+Mengembalikan `jumlah_langkah` dan daftar `langkah` (untuk animasi). Semua langkah dihitung penuh di backend,
+jadi frontend cukup membaca `langkah[n]` untuk maju, mundur, jeda, dan menggeser slider.
+
+Merge sort memakai bentuk langkah sendiri (`algoritma/merge_animasi.go`). Selain `i`, `j`, `susunan_sesudah`,
+`baris_kode`, dan `penjelasan`, tiap langkah punya `jenis` (`mulai`, `bagi`, `gabung_mulai`, `bandingkan`, `tulis`,
+`salin_sisa`, `terurut`, `selesai`) dan objek `merge`: rentang aktif `l`, `m`, `r`; salinan `L` dan `R`; jumlah elemen
+yang sudah terpakai `pi` dan `pj`; indeks tulis `k`; serta `status` (satu per kotak: `pudar`, `aktif`, `banding`,
+`ditulis`, `terurut`, `akhir`). Objek `merge` tidak ada pada langkah `mulai`. Contoh: `[19, 2, 5, 99]` menghasilkan
+24 langkah dan `[27, 38, 43, 3, 9, 82, 10]` menghasilkan 54 langkah. Soal Spesial merge sort memakai mesin langkah
+yang berbeda (`sisi`, `kiri`, `kanan`, `hasil`).
 
 ### Pengguna (peran `user`)
 
@@ -251,11 +284,14 @@ Gunakan akun uji, jangan akun asli, dan jangan menempelkan token atau kata sandi
 
 ## Frontend
 
-Folder `frontend/` dikerjakan oleh tim frontend. Alamat dev yang diizinkan CORS secara bawaan:
-`http://localhost:5173` dan `http://127.0.0.1:5173` (ubah lewat `FRONTEND_ORIGIN` di `.env` backend).
+Kode frontend ada di `frontend/` (cara menjalankan: lihat "Menjalankan frontend"). Alamat dev yang diizinkan CORS
+secara bawaan: `http://localhost:5173` dan `http://127.0.0.1:5173` (ubah lewat `FRONTEND_ORIGIN` di `.env` backend).
 
-Halaman yang perlu dibuat untuk fitur lupa kata sandi:
+Halaman yang tersedia:
 
-- **Lupa kata sandi:** form email, memanggil `POST /api/auth/lupa-password`, lalu menampilkan pesan dari respons.
-- **`/reset-password?token=...`:** membaca `token` dari alamat, form kata sandi baru, memanggil
-  `POST /api/auth/reset-password`. Alamat halaman ini harus sama dengan yang dibentuk backend dari `FRONTEND_URL`.
+- **Publik:** `/masuk`, `/daftar`, `/lupa-password`, dan `/reset-password?token=...`. Alamat terakhir harus sama dengan
+  yang dibentuk backend dari `FRONTEND_URL`.
+- **Pengguna:** beranda (`/`), materi dengan 4 tahap (`/materi/:id`, `/animasi`, `/kuis`, `/spesial`), `/evaluasi`,
+  `/pembahasan`, dan ganti kata sandi (`/akun`).
+- **Admin:** `/admin` (dashboard), `/admin/pengguna` dan detailnya, `/admin/materi`, `/admin/bank-soal`, dan ganti
+  kata sandi (`/admin/akun`).
