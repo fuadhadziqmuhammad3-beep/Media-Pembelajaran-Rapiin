@@ -5,9 +5,11 @@ import { Pause, Play, RotateCcw, SkipBack, SkipForward } from "lucide-react";
 import { useDataSiswa } from "../../components/dataSiswa";
 import KerangkaMateri from "../../components/KerangkaMateri";
 import Pemantik from "../../components/Pemantik";
+import TampilanMerge from "../../components/TampilanMerge";
 import { useMateriIni } from "../../components/useMateriIni";
 import { pesanGalat, simulasi, tandaiTahap } from "../../services/api";
 import type { SimulasiResp } from "../../types/api";
+import { ambilLangkahMerge } from "../../types/animasiMerge";
 import "./Animasi.css";
 
 const DATA_AWAL = "5, 1, 3, 12, 10, 30";
@@ -120,6 +122,9 @@ export default function Animasi() {
   const tukar = !!aktif && aktif.susunan_sesudah.some((v, k) => v !== sebelum[k]);
   const idSekarang = urutanId[langkah] ?? susunan.map((_, k) => k);
   const akhir = total > 0 && langkah === total;
+  // Merge sort punya bentuk langkah sendiri (bagi, gabung, bandingkan, tulis, ...).
+  const adalahMerge = algoritma === "merge_sort";
+  const langkahMerge = adalahMerge ? ambilLangkahMerge(aktif) : null;
 
   function terapkan(e: FormEvent) {
     e.preventDefault();
@@ -147,33 +152,39 @@ export default function Animasi() {
           </form>
           {galat && <p className="galat" role="alert">{galat}</p>}
 
-          <div className="label-j">
-            {susunan.map((_, k) => (
-              <span key={k}>{aktif && !akhir ? (k === aktif.i ? "j" : k === aktif.j ? "j+1" : "") : ""}</span>
-            ))}
-          </div>
+          {adalahMerge ? (
+            <TampilanMerge susunan={susunan} langkah={langkahMerge} nomor={langkah} />
+          ) : (
+            <>
+              <div className="label-j">
+                {susunan.map((_, k) => (
+                  <span key={k}>{aktif && !akhir ? (k === aktif.i ? "j" : k === aktif.j ? "j+1" : "") : ""}</span>
+                ))}
+              </div>
 
-          <div className="geser" style={{ width: n * SLOT - jarak }}>
-            {idSekarang.map((_, id) => {
-              const pos = idSekarang.indexOf(id);
-              const dibandingkan = !!aktif && (pos === aktif.i || pos === aktif.j);
-              const kelas = akhir
-                ? "akhir"
-                : dibandingkan
-                  ? (tukar ? `tukar ${pos === aktif!.i ? "atas" : "bawah"}` : "banding")
-                  : "awal";
-              return (
-                <span key={id} className="slot-geser"
-                  style={{ transform: `translateX(${pos * SLOT}px)`, transitionDuration: `${Math.min(0.5, jeda / 1000 * 0.6)}s` }}>
-                  <b key={`${langkah}-${kelas}`} className={kelas}>{susunan[pos]}</b>
-                </span>
-              );
-            })}
-          </div>
+              <div className="geser" style={{ width: n * SLOT - jarak }}>
+                {idSekarang.map((_, id) => {
+                  const pos = idSekarang.indexOf(id);
+                  const dibandingkan = !!aktif && (pos === aktif.i || pos === aktif.j);
+                  const kelas = akhir
+                    ? "akhir"
+                    : dibandingkan
+                      ? (tukar ? `tukar ${pos === aktif!.i ? "atas" : "bawah"}` : "banding")
+                      : "awal";
+                  return (
+                    <span key={id} className="slot-geser"
+                      style={{ transform: `translateX(${pos * SLOT}px)`, transitionDuration: `${Math.min(0.5, jeda / 1000 * 0.6)}s` }}>
+                      <b key={`${langkah}-${kelas}`} className={kelas}>{susunan[pos]}</b>
+                    </span>
+                  );
+                })}
+              </div>
 
-          <div className="indeks">
-            {susunan.map((_, k) => <span key={k}>{k}</span>)}
-          </div>
+              <div className="indeks">
+                {susunan.map((_, k) => <span key={k}>{k}</span>)}
+              </div>
+            </>
+          )}
 
           <div className="expl">
             {aktif
@@ -195,7 +206,10 @@ export default function Animasi() {
 
           <div className="legenda">
             <span><i className="banding" />dibandingkan</span>
-            <span><i className="tukar" />ditukar</span>
+            {adalahMerge
+              ? <span><i className="am-ditulis" />ditulis</span>
+              : <span><i className="tukar" />ditukar</span>}
+            {adalahMerge && <span><i className="am-terurut" />bagian terurut</span>}
             <span><i className="akhir" />posisi akhir</span>
           </div>
         </div>

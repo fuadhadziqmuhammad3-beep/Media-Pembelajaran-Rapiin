@@ -1,0 +1,26 @@
+/* Animasi merge sort. Ukuran kotak mengikuti --u dan --j yang diatur halaman Animasi. */
+.am-baris{display:flex;justify-content:center;gap:var(--j,8px)}
+.am-label{height:20px}
+.am-label span{width:var(--u,44px);text-align:center;font-size:14px;font-weight:800;color:#d63a67}
+.am-indeks span{width:var(--u,44px);text-align:center;font-size:13px;font-weight:700;color:var(--mut)}
+
+.am-kotak{display:grid;place-items:center;width:var(--u,44px);height:var(--u,44px);border:2px solid #5a1f36;border-radius:12px;box-shadow:0 4px 0 #5a1f36;font-weight:800;font-size:calc(var(--u,44px) * .42);color:#4a1d2e;background:#ffe0e6;transition:background .25s,opacity .25s}
+.am-kotak.pudar{opacity:.45}
+.am-kotak.aktif{background:#ffe0e6}
+.am-kotak.banding{background:#ff9db1}
+.am-kotak.ditulis{background:#ffc4d1;animation:am-pop .35s ease-out}
+.am-kotak.terurut{background:#fff1f4}
+.am-kotak.akhir{background:#8fe5c4}
+@keyframes am-pop{0%{transform:translateY(0)}40%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+
+.am-salinan{display:flex;flex-direction:column;gap:10px;min-height:92px}
+.am-sal{display:flex;align-items:center;gap:14px}
+.am-nama{width:20px;font-size:14px;font-weight:800;color:var(--mut)}
+.am-isi{display:flex;flex-wrap:wrap;gap:8px}
+.am-kecil{display:grid;place-items:center;width:36px;height:36px;border:2px solid #5a1f36;border-radius:10px;box-shadow:0 3px 0 #5a1f36;font-size:14px;font-weight:800;color:#4a1d2e;background:#ff9db1}
+.am-kecil.depan{background:#d63a67;color:#fff}
+.am-kecil.pakai{background:#ffe0e6;color:#c79aa8;border-color:#e8c0ca;box-shadow:0 3px 0 #e8c0ca}
+
+/* Legenda khusus merge sort */
+.legenda i.am-ditulis{background:#ffc4d1}
+.legenda i.am-terurut{background:#fff1f4}

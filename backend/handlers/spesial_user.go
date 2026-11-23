@@ -487,6 +487,21 @@ func SimulasiAlgoritma(c *gin.Context) {
 	}
 
 	langkah := mesin.HitungLangkah(in.Data, arah)
+
+	// Merge sort memakai animasi per tahap (bagi, gabung, bandingkan, tulis, ...).
+	if nama == "merge_sort" {
+		animasi := algoritma.HitungAnimasiMerge(in.Data, arah)
+		c.JSON(http.StatusOK, gin.H{
+			"algoritma":      nama,
+			"arah_urutan":    arah,
+			"data_awal":      in.Data,
+			"kode_c":         algoritma.KodeCMergeAnimasi(),
+			"jumlah_langkah": len(animasi),
+			"langkah":        animasi,
+		})
+		return
+	}
+	
 	c.JSON(http.StatusOK, gin.H{
 		"algoritma":      nama,
 		"arah_urutan":    arah,
