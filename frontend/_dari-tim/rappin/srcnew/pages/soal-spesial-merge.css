@@ -1,9 +1,0 @@
-.isi-merge{border-radius:28px;min-height:560px;padding:26px 36px}
-.panel{background:var(--panel);border-radius:20px;padding:16px 20px;width:350px;box-shadow:0 4px 8px #0003;display:flex;flex-direction:column;gap:18px}
-.panel .inp{border:0;border-radius:10px;padding:8px 14px;font-weight:700;letter-spacing:2px;font-size:12px}
-.baris{display:flex;gap:16px;align-items:center}
-.baris small{width:84px;font-size:11px;font-weight:700}
-.slot{display:grid;grid-template-columns:repeat(3,46px);gap:12px}
-.slot i{height:46px;border:1px dashed var(--red);border-radius:12px}
-.slot i.isi{background:#f4b0c0;border-style:solid}
-.isi-merge .kode{height:400px;max-width:206px}

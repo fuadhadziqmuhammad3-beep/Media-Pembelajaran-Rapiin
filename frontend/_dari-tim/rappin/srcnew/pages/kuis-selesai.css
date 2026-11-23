@@ -1,7 +1,0 @@
-.selesai{display:flex;flex-direction:column;gap:10px}
-.skor{display:flex;align-items:flex-end;gap:6px}
-.skor b{font-size:110px;line-height:.9;font-weight:800}
-.skor span{font-size:26px;font-weight:700;margin-bottom:6px}
-.selesai .bar{width:340px;margin:26px 0 22px}
-.selesai .bar s{height:5px}
-.aksi{display:flex;gap:14px}
