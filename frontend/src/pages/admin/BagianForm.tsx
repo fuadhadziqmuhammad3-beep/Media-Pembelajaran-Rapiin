@@ -18,7 +18,7 @@ function Ringkas({ soal, tipe }: { soal: SoalAdmin; tipe: TipeSoal }) {
   if (tipe === "fill_blank") {
     return (
       <>
-        {soal.kode_soal && <pre>{soal.kode_soal}</pre>}
+        {soal.kode_soal && <pre className="blok-kode ringkas">{soal.kode_soal}</pre>}
         <span className="meta">
           {(soal.kunci ?? []).map((k) => `Kotak ${k.nomor_kosong}: ${k.jawaban.join(" / ")}`).join("  ·  ")}
         </span>

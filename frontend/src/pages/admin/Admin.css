@@ -48,14 +48,16 @@
 .adm-hal .gambar-admin img{width:140px;height:100px;object-fit:cover;border-radius:12px;background:#fff}
 .adm-hal .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .adm-hal .tabs button{border:1px solid var(--pink);background:#fff;border-radius:12px;padding:8px 18px;font-size:12px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 3px 6px #0003}
+.adm-hal .tabs button:hover{box-shadow:0 6px 12px rgba(74,21,48,.22)}
 .adm-hal .tabs button.on{background:var(--pink);color:#fff}
 .adm-hal .form-kepala{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .adm-hal .form-kepala input[type=number]{width:70px;border:1px solid var(--pink);border-radius:10px;padding:6px 10px;font:inherit;font-size:13px}
 .adm-hal .soal-baris{display:flex;flex-direction:column;gap:8px}
-.adm-hal .soal-baris pre{margin:0;background:#5a1f37;color:#ffe3ea;border-radius:12px;padding:10px 14px;font-size:12px;overflow:auto;max-height:160px}
+.adm-hal .soal-baris pre.blok-kode{padding:14px 18px;border-radius:16px;font-size:12px;line-height:1.7;max-height:160px}
 .adm-hal .soal-baris .meta{font-size:12px;color:var(--mut)}
 .adm-hal .soal-baris .nomor{font-weight:800;margin-right:6px}
-.adm-hal .borang textarea.kode{font-family:ui-monospace,Consolas,monospace;min-height:170px;white-space:pre}
+.adm-hal .borang textarea.kode{font-family:var(--kode-font);font-size:13px;line-height:1.7;min-height:170px;white-space:pre;background:var(--kode-bg);color:var(--kode-teks);border-color:transparent;border-radius:16px;padding:14px 18px}
+.adm-hal .borang textarea.kode:focus{outline:2px solid var(--pink)}
 .adm-hal .borang .kunci-blok{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:start}
 .adm-hal .borang .kunci-blok textarea{min-height:50px}
 .adm-hal .ringkasan-eval{display:flex;gap:8px;flex-wrap:wrap}
@@ -64,4 +66,4 @@
 .adm-hal .panel-sandi p{font-size:13px;color:var(--mut)}
 .adm-hal .kotak-sandi{align-self:flex-start;background:#5a1e37;color:#fff;border-radius:10px;padding:12px 18px;font-size:17px;font-weight:700;letter-spacing:1px;user-select:all}
 .adm-hal .pratinjau{background:#fff0f2;border:1px dashed var(--pink);border-radius:14px;padding:14px 18px;display:flex;flex-direction:column;gap:8px}
-.adm-hal .pratinjau .kode-isian{background:#5a1e37;border-radius:12px}
+.adm-hal .pratinjau pre.kode-isian{border-radius:16px}
