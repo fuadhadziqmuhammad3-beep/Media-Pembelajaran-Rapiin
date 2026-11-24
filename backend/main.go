@@ -31,7 +31,7 @@ func daftarOrigin() []string {
 
 func main() {
 	if err := godotenv.Load(); err != nil {
-		log.Fatal("Gagal membaca file .env")
+		log.Println("File .env tidak ada, memakai environment dari sistem")
 	}
 	if len(os.Getenv("JWT_SECRET")) < 32 {
 		log.Fatal("JWT_SECRET harus diisi, minimal 32 karakter")
