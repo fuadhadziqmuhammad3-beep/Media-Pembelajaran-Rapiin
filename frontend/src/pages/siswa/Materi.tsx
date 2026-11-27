@@ -69,7 +69,7 @@ export default function Materi() {
       <div className="card isi-materi">
         {isi ? (
           <>
-            <IsiMarkdown teks={isi.isi_materi} />
+            <IsiMarkdown teks={isi.isi_materi ?? ""} />
             {isi.gambar.length > 0 && (
               <div className="gambar">
                 {[...isi.gambar].sort((a, b) => a.urutan - b.urutan).map((g) => (
