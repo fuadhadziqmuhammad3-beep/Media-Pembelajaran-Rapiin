@@ -6,6 +6,31 @@ Proyek UAS Pemrograman Internet.
 - **Backend:** Go, Gin, GORM, MySQL
 - **Frontend:** React, TypeScript
 
+## Demo online
+
+- **Aplikasi (frontend):** https://media-pembelajaran-rapiin.rapiin-net.workers.dev
+- **API (backend):** https://media-pembelajaran-rapiin-d5759.containers.snapdeploy.app
+
+Backend memakai paket gratis yang tidur saat tidak dipakai. Permintaan pertama bisa memakan waktu sekitar 1 menit,
+setelah itu berjalan normal.
+
+Akun uji dan kata sandinya diberikan terpisah di laporan (tidak dicantumkan di repositori publik).
+
+## Hosting
+
+| Bagian | Layanan |
+|---|---|
+| Frontend (React + Vite) | Cloudflare Workers (aset statis) |
+| Backend (Go + Gin, Docker) | SnapDeploy |
+| Database (MySQL kompatibel) | TiDB Cloud |
+
+Di server, pengaturan diisi lewat variabel lingkungan hosting, bukan file `.env`. Koneksi ke TiDB Cloud
+memerlukan `DB_TLS=true`. Pengiriman email reset kata sandi belum diaktifkan di versi online (`SMTP_*` kosong),
+sehingga tautan reset hanya dicetak di log server.
+
+Catatan: gambar yang diunggah disimpan di folder `uploads/` pada container dan dapat hilang saat container
+dimulai ulang.
+
 ## Struktur repositori
 
 ```
