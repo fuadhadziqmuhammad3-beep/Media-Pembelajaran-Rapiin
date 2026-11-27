@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDataSiswa } from "../../components/dataSiswa";
+import IsiMarkdown from "../../components/IsiMarkdown";
 import KerangkaMateri from "../../components/KerangkaMateri";
 import Pemantik from "../../components/Pemantik";
 import { useMateriIni } from "../../components/useMateriIni";
@@ -68,7 +69,7 @@ export default function Materi() {
       <div className="card isi-materi">
         {isi ? (
           <>
-            <div className="teks">{isi.isi_materi}</div>
+            <IsiMarkdown teks={isi.isi_materi} />
             {isi.gambar.length > 0 && (
               <div className="gambar">
                 {[...isi.gambar].sort((a, b) => a.urutan - b.urutan).map((g) => (

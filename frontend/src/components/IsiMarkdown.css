@@ -1,0 +1,22 @@
+/* Tampilan isi materi (Markdown). Selector .teks.markdown menimpa white-space bawaan Materi.css. */
+.isi-materi .teks.markdown{white-space:normal}
+.isi-materi .teks.markdown > :first-child{margin-top:0}
+.isi-materi .teks.markdown > :last-child{margin-bottom:0}
+.isi-materi .teks.markdown p{margin:0 0 12px}
+.isi-materi .teks.markdown h1,
+.isi-materi .teks.markdown h2,
+.isi-materi .teks.markdown h3{line-height:1.3;margin:22px 0 10px;color:var(--ink)}
+.isi-materi .teks.markdown h2{font-size:20px}
+.isi-materi .teks.markdown h3{font-size:17px}
+.isi-materi .teks.markdown ol,
+.isi-materi .teks.markdown ul{margin:0 0 12px;padding-left:26px}
+.isi-materi .teks.markdown li{margin:4px 0}
+.isi-materi .teks.markdown code{
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:.9em;padding:1px 5px;border-radius:5px;background:rgba(0,0,0,.07)
+}
+.isi-materi .teks.markdown .tabel-gulir{overflow-x:auto;margin:6px 0 18px}
+.isi-materi .teks.markdown table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5;background:rgba(255,255,255,.55)}
+.isi-materi .teks.markdown th,
+.isi-materi .teks.markdown td{border:1px solid rgba(0,0,0,.28);padding:8px 10px;text-align:left;vertical-align:top}
+.isi-materi .teks.markdown th{background:rgba(0,0,0,.07);font-weight:700}
